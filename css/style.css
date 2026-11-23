@@ -1,0 +1,215 @@
+/* ==========================================================
+   PiñacolADA Data Story: Piña Colada x Data Science theme
+   Pineapple yellow + coconut cream + lagoon teal + cherry,
+   with monospace "notebook" touches and a plot-grid background.
+   Loaded AFTER Bootstrap, so it overrides Bootstrap defaults.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---------- Palette & Bootstrap variable overrides ---------- */
+:root {
+  --pina-yellow: #FFD54A;
+  --pina-gold:   #F4A91F;
+  --coconut:     #FFF8E8;
+  --cream:       #FFFDF6;
+  --lagoon:      #2EC4B6;
+  --palm:        #0F766E;
+  --palm-deep:   #0B3D3A;
+  --cherry:      #E5484D;
+  --ink:         #1F2A37;
+  --grid-line:   rgba(15, 118, 110, 0.09);
+
+  --font-main: 'Poppins', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Bootstrap hooks */
+  --bs-body-font-family: var(--font-main);
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--ink);
+  --bs-link-color: var(--palm);
+  --bs-link-hover-color: var(--cherry);
+  --bs-primary: var(--palm);
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-dark-rgb: 11, 61, 58;        /* navbar & footer (.bg-dark) */
+  --bs-light-rgb: 255, 248, 232;    /* hero (.bg-light) */
+  --bs-border-color: rgba(15, 118, 110, 0.25);
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--cream);
+  /* subtle plot-grid, like graph paper */
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-main);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--palm-deep);
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  border-bottom: 4px solid var(--pina-yellow);
+  box-shadow: 0 4px 14px rgba(11, 61, 58, 0.25);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--pina-yellow) !important;
+}
+
+.navbar-brand::before {
+  content: "🍍 ";
+}
+
+.navbar-nav .nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--coconut);
+  transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: var(--pina-yellow);
+}
+
+/* ---------- Hero ---------- */
+header {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(135deg, #CFF5EF 0%, var(--coconut) 30%, #ffedb8 50%, var(--coconut) 70%, #CFF5EF 100%);
+  border-bottom: 4px solid var(--palm) !important;
+}
+
+header h1 {
+  background: linear-gradient(90deg, var(--palm-deep), var(--palm) 60%, var(--cherry));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+header .lead {
+  font-family: var(--font-mono);
+  color: var(--palm-deep) !important;
+}
+
+/* terminal-style prompt before the tagline */
+header .lead::before {
+  content: "> ";
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+/* blinking cursor after the tagline */
+header .lead::after {
+  content: "▋";
+  margin-left: 4px;
+  color: var(--palm);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Sections ---------- */
+main section {
+  background: rgba(255, 253, 246, 0.9);
+  border: 1px solid var(--bs-border-color);
+  border-left: 6px solid var(--pina-gold);
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+}
+
+main section h2 {
+  font-size: 1.6rem;
+}
+
+/* markdown-style "##" marker, like a notebook cell title */
+main section h2::before {
+  content: "## ";
+  font-family: var(--font-mono);
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+/* ---------- Chart container ---------- */
+#chart {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  background: #fff;
+  border: 2px dashed var(--lagoon) !important;
+  border-radius: 0.75rem;
+}
+
+/* ---------- Buttons, badges, tables (for later) ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--palm);
+  --bs-btn-border-color: var(--palm);
+  --bs-btn-hover-bg: var(--cherry);
+  --bs-btn-hover-border-color: var(--cherry);
+  --bs-btn-active-bg: var(--cherry);
+  --bs-btn-active-border-color: var(--cherry);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.badge-pina {
+  background: var(--pina-yellow);
+  color: var(--palm-deep);
+  font-family: var(--font-mono);
+}
+
+.table {
+  --bs-table-striped-bg: rgba(255, 213, 74, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  background: var(--palm-deep);
+  color: var(--pina-yellow);
+  border-color: var(--palm-deep);
+}
+
+pre {
+  background: var(--palm-deep);
+  color: var(--coconut);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border-left: 6px solid var(--pina-yellow);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 4px solid var(--pina-yellow);
+  font-family: var(--font-mono);
+}
+
+footer small::before {
+  content: "🍍 ";
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 576px) {
+  main section { padding: 1.1rem 1.1rem; }
+  header h1 { font-size: 2.2rem; }
+}

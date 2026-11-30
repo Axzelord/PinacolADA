@@ -1,13 +1,14 @@
 /* ==========================================================
-   PiñacolADA Data Story: Piña Colada x Data Science theme
-   Pineapple yellow + coconut cream + lagoon teal + cherry,
-   with monospace "notebook" touches and a plot-grid background.
+   PiñacolADA Data Story: the cookbook as a 3D book
+   - a closed leather book that opens on click
+   - two pages at a time (open book), pages turn right to left
+   - everything inside the book scales with the window size (em units)
    Loaded AFTER Bootstrap, so it overrides Bootstrap defaults.
    ========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap');
 
-/* ---------- Palette & Bootstrap variable overrides ---------- */
+/* ---------- Palette & variables ---------- */
 :root {
   --pina-yellow: #FFD54A;
   --pina-gold:   #F4A91F;
@@ -18,55 +19,71 @@
   --palm-deep:   #0B3D3A;
   --cherry:      #E5484D;
   --ink:         #1F2A37;
-  --grid-line:   rgba(15, 118, 110, 0.09);
+  --muted:       #6B7076;
 
-  --font-main: 'Poppins', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* old book */
+  --paper:        #f3e8cb;
+  --ink-brown:    #3a2c1c;
+  --leather:      #5b2f1c;
+  --leather-dark: #3b1c0f;
+  --gold:         #c9962b;
+
+  --header-h: 48px;
+
+  /* page size: as tall as the window allows, two pages must fit in the width */
+  --ph: min(calc(100vh - var(--header-h) - 80px), 860px, calc((100vw - 140px) / 1.56));
+  --pw: calc(var(--ph) * 0.78);
+
+  --font-main:  'EB Garamond', Georgia, serif;
+  --font-title: 'IM Fell English', Georgia, serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* subtle paper / leather grain */
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .08  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 
   /* Bootstrap hooks */
   --bs-body-font-family: var(--font-main);
-  --bs-body-bg: var(--cream);
-  --bs-body-color: var(--ink);
+  --bs-body-bg: #061f1e;
+  --bs-body-color: var(--ink-brown);
   --bs-link-color: var(--palm);
   --bs-link-hover-color: var(--cherry);
-  --bs-primary: var(--palm);
-  --bs-primary-rgb: 15, 118, 110;
-  --bs-dark-rgb: 11, 61, 58;        /* navbar & footer (.bg-dark) */
-  --bs-light-rgb: 255, 248, 232;    /* hero (.bg-light) */
-  --bs-border-color: rgba(15, 118, 110, 0.25);
+  --bs-dark-rgb: 11, 61, 58;        /* header (.bg-dark) */
 }
 
 /* ---------- Base ---------- */
+html, body { height: 100%; }
+
 body {
-  background-color: var(--cream);
-  /* subtle plot-grid, like graph paper */
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
+  overflow: hidden;
+  padding-top: var(--header-h);
+  background-color: #061f1e;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-main);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--palm-deep);
-}
-
-code, pre, .mono {
+code {
   font-family: var(--font-mono);
+  font-size: 0.78em;
+  color: var(--palm-deep);
+  background: rgba(201, 150, 43, 0.22);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
 }
 
-a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@keyframes blink {
+  50% { opacity: 0; }
+}
 
-/* ---------- Navbar ---------- */
+/* ---------- Fixed header (compact) ---------- */
 .navbar {
-  border-bottom: 4px solid var(--pina-yellow);
-  box-shadow: 0 4px 14px rgba(11, 61, 58, 0.25);
+  min-height: var(--header-h);
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
 
 .navbar-brand {
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.2rem 0;
   color: var(--pina-yellow) !important;
 }
 
@@ -76,7 +93,8 @@ a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 .navbar-nav .nav-link {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.65rem;
   color: var(--coconut);
   transition: color 0.2s ease;
 }
@@ -86,130 +104,587 @@ a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
   color: var(--pina-yellow);
 }
 
-/* ---------- Hero ---------- */
-header {
-  position: relative;
-  overflow: hidden;
-  background-image:
-    linear-gradient(135deg, #CFF5EF 0%, var(--coconut) 30%, #ffedb8 50%, var(--coconut) 70%, #CFF5EF 100%);
-  border-bottom: 4px solid var(--palm) !important;
+.navbar-nav .nav-link.active {
+  color: var(--pina-yellow);
+  box-shadow: inset 0 -2px 0 var(--pina-yellow);
 }
 
-header h1 {
-  background: linear-gradient(90deg, var(--palm-deep), var(--palm) 60%, var(--cherry));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 213, 74, 0.25);
 }
 
-header .lead {
-  font-family: var(--font-mono);
-  color: var(--palm-deep) !important;
+.nav-progress__bar {
+  height: 100%;
+  width: 0;
+  background: var(--pina-yellow);
+  transition: width 0.6s ease;
 }
 
-/* terminal-style prompt before the tagline */
-header .lead::before {
-  content: "> ";
-  color: var(--cherry);
-  font-weight: 600;
-}
-
-/* blinking cursor after the tagline */
-header .lead::after {
-  content: "▋";
-  margin-left: 4px;
-  color: var(--palm);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* ---------- Sections ---------- */
-main section {
-  background: rgba(255, 253, 246, 0.9);
-  border: 1px solid var(--bs-border-color);
-  border-left: 6px solid var(--pina-gold);
-  border-radius: 0.75rem;
-  padding: 1.5rem 1.75rem;
-  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
-}
-
-main section h2 {
-  font-size: 1.6rem;
-}
-
-/* markdown-style "##" marker, like a notebook cell title */
-main section h2::before {
-  content: "## ";
-  font-family: var(--font-mono);
-  color: var(--cherry);
-  font-weight: 600;
-}
-
-/* ---------- Chart container ---------- */
-#chart {
-  min-height: 320px;
+/* ---------- 3D scene ---------- */
+.scene {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  background: #fff;
-  border: 2px dashed var(--lagoon) !important;
-  border-radius: 0.75rem;
+  perspective: 2600px;
+  perspective-origin: 50% 35%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #1f5d57 0%, #0f3f3b 45%, #061f1e 100%);
 }
 
-/* ---------- Buttons, badges, tables (for later) ---------- */
-.btn-primary {
-  --bs-btn-bg: var(--palm);
-  --bs-btn-border-color: var(--palm);
-  --bs-btn-hover-bg: var(--cherry);
-  --bs-btn-hover-border-color: var(--cherry);
-  --bs-btn-active-bg: var(--cherry);
-  --bs-btn-active-border-color: var(--cherry);
-  font-weight: 600;
-  border-radius: 999px;
+.no-anim,
+.no-anim *,
+.no-anim *::before,
+.no-anim *::after {
+  transition: none !important;
 }
 
-.badge-pina {
-  background: var(--pina-yellow);
+/* ---------- The book ---------- */
+.book {
+  position: relative;
+  width: var(--pw);
+  height: var(--ph);
+  /* everything inside is sized in em, so it scales with the book */
+  font-size: clamp(11px, calc(var(--pw) / 31), 19px);
+  font-family: var(--font-main);
+  color: var(--ink-brown);
+  line-height: 1.45;
+  transform-style: preserve-3d;
+  transform: rotateX(5deg) rotateY(-16deg);
+  transition: transform 1.1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.book:not(.is-open):hover {
+  transform: rotateX(3deg) rotateY(-10deg) translateY(-6px);
+}
+
+/* open: the spine goes to the centre of the screen, two pages visible */
+.book.is-open {
+  transform: translateX(calc(var(--pw) / 2)) rotateX(3deg) rotateY(0deg);
+}
+
+/* soft shadow on the "table" */
+.book-shadow {
+  position: absolute;
+  top: 4%;
+  bottom: -3%;
+  left: 2%;
+  right: -4%;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  filter: blur(22px);
+  transform: translateZ(-40px);
+  transition: left 1.1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.book.is-open .book-shadow {
+  left: -100%;
+}
+
+/* back cover board and page edge (visible when the book is closed and tilted) */
+.book-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background-color: var(--leather-dark);
+  background-image: var(--noise);
+  transform: translateZ(-14px);
+}
+
+.book-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 14px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, var(--leather-dark) 0 3px, transparent 3px calc(100% - 3px), var(--leather-dark) calc(100% - 3px)),
+    repeating-linear-gradient(90deg, #efe2bf 0 2px, #c9b585 2px 3px);
+}
+
+/* ---------- Leaves (a leaf has a front and a back page) ---------- */
+.leaf {
+  position: absolute;
+  inset: 5px 7px 5px 0;             /* pages are slightly smaller than the cover */
+  transform-style: preserve-3d;
+  transform-origin: left center;    /* the spine */
+  transform: translateZ(calc(var(--k) * -0.7px));
+  transition: transform 1.1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.leaf[style*="--k:0"] {
+  inset: 0;                          /* the cover leaf is full size */
+}
+
+.leaf.is-flipped {
+  transform: translateZ(calc(var(--k) * 0.7px)) rotateY(-180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper);
+  isolation: isolate;
+}
+
+.face--back {
+  transform: rotateY(180deg);
+}
+
+/* aged paper: darker near the spine, light grain, soft vignette */
+.face--front:not(.face--cover),
+.face--back:not(.face--cover-back),
+.sheet {
+  background-color: var(--paper);
+  box-shadow: inset 0 0 3em rgba(120, 85, 30, 0.2);
+}
+
+.face--front:not(.face--cover) {
+  border-radius: 2px 6px 6px 2px;
+  background-image:
+    linear-gradient(90deg, rgba(70, 45, 15, 0.32) 0%, rgba(70, 45, 15, 0.1) 3.5%, rgba(70, 45, 15, 0) 11%),
+    var(--noise);
+}
+
+.face--back:not(.face--cover-back),
+.sheet {
+  border-radius: 6px 2px 2px 6px;
+  background-image:
+    linear-gradient(270deg, rgba(70, 45, 15, 0.32) 0%, rgba(70, 45, 15, 0.1) 3.5%, rgba(70, 45, 15, 0) 11%),
+    var(--noise);
+}
+
+.face--blank { background-image: var(--noise); }
+
+/* ---------- Front cover ---------- */
+.face--cover {
+  cursor: pointer;
+  border-radius: 4px 12px 12px 4px;
+  background-color: var(--leather);
+  background-image:
+    var(--noise),
+    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.14), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, rgba(0, 0, 0, 0.4), transparent 60%),
+    linear-gradient(135deg, #6e3b22, #4a2314 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+.face--cover:focus-visible {
+  outline: 3px solid var(--pina-yellow);
+  outline-offset: 4px;
+}
+
+/* hinge groove */
+.face--cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6%;
+  width: 10px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.35));
+}
+
+.cover-frame {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 13%;
+  right: 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6%;
+  text-align: center;
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7px rgba(201, 150, 43, 0.8);
+}
+
+/* gold foil */
+.gold {
+  font-family: var(--font-title);
+  background: linear-gradient(120deg, #b8860b 0%, #f7e58a 25%, #c9962b 50%, #fff1b8 70%, #a87408 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.cover-ornament { margin: 0; font-size: 1.4em; letter-spacing: 0.3em; }
+
+.cover-title {
+  margin: 0.25em 0 0;
+  font-size: calc(var(--pw) / 9.5);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.cover-rule {
+  width: 60%;
+  height: 1px;
+  margin: 0.9em 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.cover-subtitle {
+  margin: 0;
+  font-size: 1.9em;
+  font-style: italic;
+}
+
+.cover-emblem {
+  margin: 1em 0 0.4em;
+  font-size: 3em;
+  line-height: 1;
+  filter: sepia(1) saturate(2.2) brightness(1.1) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.cover-small {
+  margin: 0;
+  font-size: 1em;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* inside of the front cover: leather border around the first page */
+.face--cover-back {
+  border-radius: 12px 4px 4px 12px;
+  background-color: var(--leather);
+  background-image: var(--noise), linear-gradient(135deg, #6e3b22, #4a2314 70%);
+}
+
+.sheet {
+  position: absolute;
+  inset: 5px 0 5px 7px;
+  overflow: hidden;
+}
+
+/* ---------- Page content ---------- */
+.page-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 40, 10, 0.3) transparent;
+}
+
+.face--front .page-content { padding: 7% 8% 9% 12%; }
+.face--back .page-content  { padding: 7% 12% 9% 8%; }
+
+.page-content h2 {
+  margin: 0 0 0.6em;
+  font-family: var(--font-title);
+  font-size: 1.9em;
+  font-weight: 400;
+  line-height: 1.15;
   color: var(--palm-deep);
-  font-family: var(--font-mono);
 }
 
-.table {
-  --bs-table-striped-bg: rgba(255, 213, 74, 0.18);
+.page-content p { margin: 0 0 0.8em; }
+
+.eyebrow {
+  margin: 0 0 0.3em !important;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.62em;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--palm);
 }
 
-.table thead th {
-  background: var(--palm-deep);
+.page-number {
+  position: absolute;
+  bottom: 3.5%;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: rgba(58, 44, 28, 0.6);
+}
+
+.page-number--left  { left: 8%; }
+.page-number--right { right: 8%; }
+.page-number::before { content: "– "; }
+.page-number::after  { content: " –"; }
+
+/* ---------- Ingredient pages ---------- */
+.ingredient-icon {
+  flex: none;
+  width: 3.4em;
+  height: 3.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7em;
+  font-size: 1.5em;
+  background: var(--coconut);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(70, 45, 15, 0.25);
+}
+
+.recipe-meta dt {
+  margin-top: 1em;
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cherry);
+}
+
+.recipe-meta dd {
+  margin: 0.2em 0 0;
+  font-size: 1em;
+}
+
+/* chart container: grows to fill the right page */
+.chart-box {
+  flex: 1;
+  min-height: 14em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: var(--muted);
+  background: rgba(255, 253, 246, 0.7);
+  border: 2px dashed var(--palm);
+  border-radius: 0.6em;
+}
+
+.dose {
+  flex: none;
+  margin-top: 1em;
+  padding: 0.7em 1em;
+  font-size: 0.95em;
+  background: rgba(201, 150, 43, 0.14);
+  border-left: 4px solid var(--gold);
+  border-radius: 4px;
+}
+
+.dose-label {
+  display: block;
+  margin-bottom: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9a6b0c;
+}
+
+/* ---------- Table of contents ---------- */
+.toc {
+  list-style: none;
+  margin: 0.5em 0 0;
+  padding: 0;
+}
+
+.toc li + li { margin-top: 1em; }
+
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: 1.08em;
+  color: var(--palm-deep);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.toc a:hover {
+  color: var(--cherry);
+  transform: translateX(4px);
+}
+
+.toc-icon { font-size: 1.1em; }
+.toc-title { font-weight: 500; }
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 2px dotted rgba(58, 44, 28, 0.35);
+  transform: translateY(-0.2em);
+}
+
+.toc-page {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: var(--muted);
+}
+
+/* ---------- Final recipe ---------- */
+.recipe-steps {
+  margin: 0.3em 0 0;
+  padding-left: 1.4em;
+}
+
+.recipe-steps li {
+  margin-bottom: 0.8em;
+  padding-left: 0.3em;
+}
+
+.recipe-steps li::marker {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--cherry);
+}
+
+.recipe-steps a { font-weight: 600; }
+
+/* ---------- Page turn buttons & hint ---------- */
+.page-turn {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.2rem;
+  font-size: 1.8rem;
+  line-height: 1;
   color: var(--pina-yellow);
-  border-color: var(--palm-deep);
+  background: rgba(11, 61, 58, 0.7);
+  border: 2px solid rgba(255, 213, 74, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, background 0.2s ease, color 0.2s ease;
 }
 
-pre {
-  background: var(--palm-deep);
-  color: var(--coconut);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  border-left: 6px solid var(--pina-yellow);
+.page-turn--prev { left: 1.25rem; }
+.page-turn--next { right: 1.25rem; }
+
+.scene.is-open .page-turn {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-/* ---------- Footer ---------- */
-footer {
-  border-top: 4px solid var(--pina-yellow);
+.scene.is-open .page-turn:disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.page-turn:hover {
+  color: #fff;
+  background: var(--cherry);
+  border-color: var(--cherry);
+}
+
+.scene-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  z-index: 5;
+  margin: 0;
+  text-align: center;
   font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgba(255, 248, 232, 0.75);
 }
 
-footer small::before {
-  content: "🍍 ";
+.scene-hint::after {
+  content: "▋";
+  margin-left: 4px;
+  color: var(--pina-yellow);
+  animation: blink 1.1s steps(1) infinite;
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 576px) {
-  main section { padding: 1.1rem 1.1rem; }
-  header h1 { font-size: 2.2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .book, .leaf, .book-shadow, .nav-progress__bar {
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* ==========================================================
+   Small screens: no 3D book, the pages are stacked in reading order
+   ========================================================== */
+@media (max-width: 820px), (max-height: 520px) {
+  :root { --pw: 340px; }
+
+  html, body { height: auto; }
+  body { overflow: auto; }
+  html { scroll-padding-top: calc(var(--header-h) + 8px); }
+
+  .scene {
+    position: static;
+    display: block;
+    perspective: none;
+    padding: 1rem 0.75rem 2rem;
+    overflow: visible;
+  }
+
+  .book {
+    width: auto;
+    height: auto;
+    font-size: 17px;
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .book-shadow, .book-back, .book-edge,
+  .page-turn, .scene-hint, .face--blank { display: none; }
+
+  .leaf {
+    position: static;
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .face {
+    position: relative;
+    inset: auto;
+    max-width: 640px;
+    margin: 0 auto 1rem;
+    overflow: visible;
+    transform: none !important;
+    backface-visibility: visible;
+    border-radius: 8px !important;
+  }
+
+  .face--cover {
+    height: 72vh;
+    min-height: 420px;
+  }
+
+  .face--cover-back { padding: 6px; }
+
+  .sheet {
+    position: relative;
+    inset: auto;
+  }
+
+  .page-content,
+  .face--front .page-content,
+  .face--back .page-content {
+    position: static;
+    overflow: visible;
+    padding: 1.5rem 1.25rem 2.75rem;
+  }
+
+  .page-number--left, .page-number--right { right: 1.25rem; left: auto; bottom: 0.9rem; }
 }

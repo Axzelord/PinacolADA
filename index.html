@@ -11,9 +11,10 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <!-- Fixed header: one link per spread of the book (brand = close the book) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#top">PiñacolADA</a>
+      <a class="navbar-brand" href="#top" data-spread="0">PiñacolADA</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
               data-bs-target="#navbarNav" aria-controls="navbarNav"
               aria-expanded="false" aria-label="Toggle navigation">
@@ -21,55 +22,252 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#introduction">Introduction</a></li>
-          <li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
-          <li class="nav-item"><a class="nav-link" href="#analysis">Analysis</a></li>
-          <li class="nav-item"><a class="nav-link" href="#conclusion">Conclusion</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu" data-spread="1">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hubs" data-spread="2">Hubs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timing" data-spread="3">Timing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#training" data-spread="4">Training</a></li>
+          <li class="nav-item"><a class="nav-link" href="#backtracking" data-spread="5">Backtracking</a></li>
+          <li class="nav-item"><a class="nav-link" href="#compass" data-spread="6">Compass</a></li>
+          <li class="nav-item"><a class="nav-link" href="#recipe" data-spread="7">Recipe</a></li>
         </ul>
       </div>
     </div>
+    <!-- Reading progress: the glass fills up as you turn the pages -->
+    <div class="nav-progress"><div class="nav-progress__bar" id="nav-progress"></div></div>
   </nav>
 
-  <header id="top" class="py-5 bg-light text-center border-bottom">
-    <div class="container">
-      <h1 class="display-4 fw-bold">PiñacolADA Data Story</h1>
-      <p class="lead text-muted">A data science project</p>
-    </div>
-  </header>
+  <!-- 3D scene: a closed book that opens on click -->
+  <main class="scene" id="scene">
 
-  <main class="container my-5">
+    <div class="book" id="book">
+      <div class="book-shadow"></div>
+      <div class="book-back"></div>
+      <div class="book-edge"></div>
 
-    <section id="introduction" class="mb-5">
-      <h2>Introduction</h2>
-      <p>Describe the context, the question you want to answer and why it matters.</p>
-    </section>
-
-    <section id="data" class="mb-5">
-      <h2>Data</h2>
-      <p>Present your dataset: source, size, variables, cleaning steps.</p>
-    </section>
-
-    <section id="analysis" class="mb-5">
-      <h2>Analysis</h2>
-      <p>Show your visualizations and results here.</p>
-      <!-- Container for a chart, to be filled by js/script.js -->
-      <div id="chart" class="border rounded p-3 text-center text-muted">
-        Chart placeholder
+      <!-- ================= Leaf 0: front cover | foreword (left page of spread 1) ================= -->
+      <div class="leaf" style="--k:0">
+        <div class="face face--front face--cover" id="cover" role="button" tabindex="0" aria-label="Open the book">
+          <div class="cover-frame">
+            <p class="cover-ornament gold" aria-hidden="true">✦ ❦ ✦</p>
+            <h1 class="cover-title gold">PiñacolADA</h1>
+            <p class="cover-rule" aria-hidden="true"></p>
+            <p class="cover-subtitle gold">The perfect recipe</p>
+            <p class="cover-emblem" aria-hidden="true">🍍</p>
+            <p class="cover-small gold">A Wikispeedia data story</p>
+          </div>
+        </div>
+        <div class="face face--back face--cover-back">
+          <div class="sheet">
+            <div class="page-content">
+              <p class="eyebrow">Foreword</p>
+              <h2>The perfect recipe</h2>
+              <p>In Wikispeedia, a player travels from one Wikipedia article to another using only hyperlinks, in as few clicks as possible. We studied the recorded games to cook up a winning strategy.</p>
+              <p>Each ingredient in this book is one part of that strategy. The last page mixes them all into the perfect PiñacolADA.</p>
+              <dl class="recipe-meta">
+                <dt>The cooks</dt>
+                <dd>Names of the group members (to fill in).</dd>
+                <dt>The pantry</dt>
+                <dd>The Wikispeedia dataset (Stanford SNAP): articles, links, categories, finished and unfinished paths.</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section id="conclusion" class="mb-5">
-      <h2>Conclusion</h2>
-      <p>Summarize your findings and their limitations.</p>
-    </section>
+      <!-- ================= Leaf 1: table of contents | Hubs, left page ================= -->
+      <div class="leaf" style="--k:1">
+        <div class="face face--front" id="menu">
+          <div class="page-content">
+            <p class="eyebrow">Table of contents</p>
+            <h2>The ingredients</h2>
+            <ol class="toc">
+              <li><a href="#hubs" data-spread="2"><span class="toc-icon" aria-hidden="true">🍍</span><span class="toc-title">Pineapple · Hub usage</span><span class="toc-dots"></span><span class="toc-page">2</span></a></li>
+              <li><a href="#timing" data-spread="3"><span class="toc-icon" aria-hidden="true">🥥</span><span class="toc-title">Coconut cream · Click timing</span><span class="toc-dots"></span><span class="toc-page">4</span></a></li>
+              <li><a href="#training" data-spread="4"><span class="toc-icon" aria-hidden="true">🥃</span><span class="toc-title">White rum · Training over time</span><span class="toc-dots"></span><span class="toc-page">6</span></a></li>
+              <li><a href="#backtracking" data-spread="5"><span class="toc-icon" aria-hidden="true">🧊</span><span class="toc-title">Ice · Backtracking</span><span class="toc-dots"></span><span class="toc-page">8</span></a></li>
+              <li><a href="#compass" data-spread="6"><span class="toc-icon" aria-hidden="true">🍒</span><span class="toc-title">Cherry · Semantic compass</span><span class="toc-dots"></span><span class="toc-page">10</span></a></li>
+              <li><a href="#recipe" data-spread="7"><span class="toc-icon" aria-hidden="true">🍹</span><span class="toc-title">The PiñacolADA · The full recipe</span><span class="toc-dots"></span><span class="toc-page">12</span></a></li>
+            </ol>
+          </div>
+        </div>
+        <div class="face face--back" id="hubs">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🍍</div>
+            <p class="eyebrow">Ingredient 1 of 5</p>
+            <h2>Pineapple: hub usage</h2>
+            <dl class="recipe-meta">
+              <dt>Role in the cocktail</dt>
+              <dd>The base of the drink. Highly connected articles are the fastest way to get close to any target.</dd>
+              <dt>Chef's question</dt>
+              <dd>Do the best players reach a hub in their first clicks, and how much does it shorten their route?</dd>
+              <dt>Data</dt>
+              <dd><code>links.tsv</code> (article degree), <code>paths_finished.tsv</code>, <code>paths_unfinished.tsv</code></dd>
+            </dl>
+          </div>
+          <span class="page-number page-number--left">2</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 2: Hubs, right page | Timing, left page ================= -->
+      <div class="leaf" style="--k:2">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The evidence</p>
+            <div class="chart-box" id="chart-hubs">Chart placeholder: share of clicks through top hubs</div>
+            <div class="dose"><span class="dose-label">Dose</span>The rule to remember about hubs (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">3</span>
+        </div>
+        <div class="face face--back" id="timing">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🥥</div>
+            <p class="eyebrow">Ingredient 2 of 5</p>
+            <h2>Coconut cream: click timing</h2>
+            <dl class="recipe-meta">
+              <dt>Role in the cocktail</dt>
+              <dd>Smooth pacing. Fast clicks are not always the best clicks: find the right rhythm.</dd>
+              <dt>Chef's question</dt>
+              <dd>Is there a sweet spot in seconds per click that goes with short, successful paths?</dd>
+              <dt>Data</dt>
+              <dd><code>durationInSec</code> and the number of clicks per game (duration ÷ clicks as a proxy for click timing)</dd>
+            </dl>
+          </div>
+          <span class="page-number page-number--left">4</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 3: Timing, right page | Training, left page ================= -->
+      <div class="leaf" style="--k:3">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The evidence</p>
+            <div class="chart-box" id="chart-timing">Chart placeholder: seconds per click vs path length</div>
+            <div class="dose"><span class="dose-label">Dose</span>The rule to remember about timing (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">5</span>
+        </div>
+        <div class="face face--back" id="training">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🥃</div>
+            <p class="eyebrow">Ingredient 3 of 5</p>
+            <h2>White rum: training over time</h2>
+            <dl class="recipe-meta">
+              <dt>Role in the cocktail</dt>
+              <dd>The kick that builds up with practice. Players get better game after game.</dd>
+              <dt>Chef's question</dt>
+              <dd>How much do players improve over successive games (path length, duration, success rate)?</dd>
+              <dt>Data</dt>
+              <dd><code>hashedIpAddress</code> to follow a player, <code>timestamp</code> to order their games</dd>
+            </dl>
+          </div>
+          <span class="page-number page-number--left">6</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 4: Training, right page | Backtracking, left page ================= -->
+      <div class="leaf" style="--k:4">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The evidence</p>
+            <div class="chart-box" id="chart-training">Chart placeholder: learning curve by game number</div>
+            <div class="dose"><span class="dose-label">Dose</span>The rule to remember about training (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">7</span>
+        </div>
+        <div class="face face--back" id="backtracking">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🧊</div>
+            <p class="eyebrow">Ingredient 4 of 5</p>
+            <h2>Ice: keep cool, avoid backtracking</h2>
+            <dl class="recipe-meta">
+              <dt>Role in the cocktail</dt>
+              <dd>Keeps the drink fresh. Back-clicks and dead ends dilute it.</dd>
+              <dt>Chef's question</dt>
+              <dd>How costly is backtracking, and which signs of a dead end should make you turn back early?</dd>
+              <dt>Data</dt>
+              <dd>The <code>&lt;</code> symbols in <code>path</code>, and <code>type</code> (restart or timeout) in <code>paths_unfinished.tsv</code></dd>
+            </dl>
+          </div>
+          <span class="page-number page-number--left">8</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 5: Backtracking, right page | Compass, left page ================= -->
+      <div class="leaf" style="--k:5">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The evidence</p>
+            <div class="chart-box" id="chart-backtracking">Chart placeholder: back-clicks vs success</div>
+            <div class="dose"><span class="dose-label">Dose</span>The rule to remember about backtracking (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">9</span>
+        </div>
+        <div class="face face--back" id="compass">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🍒</div>
+            <p class="eyebrow">Ingredient 5 of 5</p>
+            <h2>Cherry: the semantic compass</h2>
+            <dl class="recipe-meta">
+              <dt>Role in the cocktail</dt>
+              <dd>The finishing touch. Use the topic of the target to know which way to go.</dd>
+              <dt>Chef's question</dt>
+              <dd>Do good paths move from general articles toward the category of the target, and how early?</dd>
+              <dt>Data</dt>
+              <dd><code>categories.tsv</code>, <code>articles.tsv</code>, <code>shortest-path-distance-matrix.txt</code></dd>
+            </dl>
+          </div>
+          <span class="page-number page-number--left">10</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 6: Compass, right page | Recipe, left page ================= -->
+      <div class="leaf" style="--k:6">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The evidence</p>
+            <div class="chart-box" id="chart-compass">Chart placeholder: distance to target after each click</div>
+            <div class="dose"><span class="dose-label">Dose</span>The rule to remember about the compass (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">11</span>
+        </div>
+        <div class="face face--back" id="recipe">
+          <div class="page-content">
+            <div class="ingredient-icon" aria-hidden="true">🍹</div>
+            <p class="eyebrow">The final page</p>
+            <h2>The PiñacolADA: a winning strategy from A to Z</h2>
+            <ol class="recipe-steps">
+              <li><a href="#compass" data-spread="6">Read the target</a>: identify its category before the first click.</li>
+              <li><a href="#hubs" data-spread="2">Pour the pineapple</a>: head for a hub early.</li>
+              <li><a href="#timing" data-spread="3">Add the coconut cream</a>: keep a steady pace.</li>
+              <li><a href="#backtracking" data-spread="5">Add the ice</a>: spot dead ends and avoid backtracking.</li>
+              <li><a href="#compass" data-spread="6">Top with the cherry</a>: follow the semantic compass to the target.</li>
+              <li><a href="#training" data-spread="4">Serve with practice</a>: the more you play, the better it gets.</li>
+            </ol>
+          </div>
+          <span class="page-number page-number--left">12</span>
+        </div>
+      </div>
+
+      <!-- ================= Leaf 7: Recipe, right page | blank back ================= -->
+      <div class="leaf" style="--k:7">
+        <div class="face face--front">
+          <div class="page-content">
+            <p class="eyebrow">The verdict</p>
+            <div class="chart-box" id="chart-recipe">Chart placeholder: PiñacolADA strategy vs humans vs optimal</div>
+            <div class="dose"><span class="dose-label">Verdict</span>How many clicks does the full recipe save (fill in from your results).</div>
+          </div>
+          <span class="page-number page-number--right">13</span>
+        </div>
+        <div class="face face--back face--blank"></div>
+      </div>
+
+    </div><!-- /book -->
+
+    <button class="page-turn page-turn--prev" type="button" data-step="-1" aria-label="Previous page">‹</button>
+    <button class="page-turn page-turn--next" type="button" data-step="1" aria-label="Next page">›</button>
+    <p class="scene-hint" id="scene-hint">Click on the book to open it</p>
 
   </main>
-
-  <footer class="py-4 bg-dark text-light text-center">
-    <div class="container">
-      <small>&copy; 2026 PiñacolADA Data Story</small>
-    </div>
-  </footer>
 
   <!-- Bootstrap JS bundle (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

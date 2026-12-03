@@ -1,153 +1,261 @@
 /* ==========================================================
    PiñacolADA Data Story: book behaviour
-   - click the closed book to open it
-   - turn pages with the arrows (← →), the side buttons,
-     the table of contents or the header links
-   - several pages turn one after the other when you jump far
-   Charts go at the bottom of this file (see the chart ids in index.html).
+   Page files are listed in reading order and loaded from pages/.
    ========================================================== */
 
 (function () {
   'use strict';
 
-  // On small screens the CSS shows a plain stacked version: nothing to do here
-  const compact = window.matchMedia('(max-width: 820px), (max-height: 520px)');
-  compact.addEventListener('change', () => window.location.reload());
+  const pageFiles = [
+    'foreword.html',
+    'table_of_contents.html',
+    'pineapple_1.html',
+    'pineapple_2.html',
+    'coconut_1.html',
+    'coconut_2.html',
+    'white_rum_1.html',
+    'white_rum_2.html',
+    'ice_1.html',
+    'ice_2.html',
+    'cherry_1.html',
+    'cherry_2.html',
+    'recipe_1.html',
+    'recipe_2.html'
+  ];
 
-  const scene = document.getElementById('scene');
-  const book = document.getElementById('book');
-  const cover = document.getElementById('cover');
-  const leaves = Array.from(book.querySelectorAll('.leaf'));
-  const faces = Array.from(book.querySelectorAll('.face'));
-  const links = Array.from(document.querySelectorAll('.navbar-nav .nav-link'));
-  const navCollapse = document.getElementById('navbarNav');
-  const progressBar = document.getElementById('nav-progress');
-  const prevBtn = document.querySelector('.page-turn--prev');
-  const nextBtn = document.querySelector('.page-turn--next');
-  const hint = document.getElementById('scene-hint');
+  async function loadPage(file) {
+    const response = await fetch('pages/' + file);
+    if (!response.ok) {
+      throw new Error('Could not load pages/' + file + ' (HTTP ' + response.status + ').');
+    }
 
-  // spread 0 = closed book, spread n = left page is the back of leaf n-1, right page is the front of leaf n
-  const MAX = leaves.length - 1;
-  const IDS = ['', 'menu', 'hubs', 'timing', 'training', 'backtracking', 'compass', 'recipe'];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STAGGER = reduceMotion ? 0 : 130;   // ms between two pages that turn one after the other
+    const document = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const content = document.body.firstElementChild;
+    if (!content || document.body.children.length !== 1 || !content.classList.contains('page-content')) {
+      throw new Error('pages/' + file + ' must contain one top-level <div class="page-content">.');
+    }
 
-  let spread = 0;
+    if (!content.id) content.id = file.replace(/\.html$/i, '');
+    return content;
+  }
 
-  function updateInert() {
-    // only the pages in view can be clicked or reached with the keyboard
-    const visible = new Set();
-    if (spread === 0) {
-      visible.add(leaves[0].querySelector('.face--front'));
+  function createPageFace(content, pageIndex, side) {
+    const face = document.createElement('div');
+    face.classList.add('face', 'face--' + side);
+    face.dataset.pageIndex = String(pageIndex);
+    face.dataset.spread = String(Math.floor(pageIndex / 2) + 1);
+
+    if (content.id) {
+      face.id = content.id;
+      content.dataset.pageId = content.id;
+      content.removeAttribute('id');
+    }
+
+    if (pageIndex === 0) {
+      face.classList.add('face--cover-back');
+      const sheet = document.createElement('div');
+      sheet.className = 'sheet';
+      sheet.appendChild(content);
+      face.appendChild(sheet);
     } else {
-      visible.add(leaves[spread - 1].querySelector('.face--back'));
-      if (leaves[spread]) visible.add(leaves[spread].querySelector('.face--front'));
+      face.appendChild(content);
     }
-    faces.forEach((face) => {
-      const isVisible = visible.has(face);
-      face.inert = !isVisible;
-      if (isVisible) face.removeAttribute('aria-hidden');
-      else face.setAttribute('aria-hidden', 'true');
+
+    if (pageIndex >= 2) {
+      const number = document.createElement('span');
+      number.className = 'page-number page-number--' + (side === 'front' ? 'right' : 'left');
+      number.textContent = String(pageIndex);
+      face.appendChild(number);
+    }
+
+    return face;
+  }
+
+  function buildBook(pages) {
+    const book = document.getElementById('book');
+    const coverLeaf = book.querySelector('.leaf');
+    coverLeaf.appendChild(createPageFace(pages[0], 0, 'back'));
+
+    for (let leafIndex = 1; leafIndex * 2 - 1 < pages.length; leafIndex += 1) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.style.setProperty('--k', String(leafIndex));
+
+      const frontIndex = leafIndex * 2 - 1;
+      leaf.appendChild(createPageFace(pages[frontIndex], frontIndex, 'front'));
+
+      const backIndex = leafIndex * 2;
+      if (backIndex < pages.length) {
+        leaf.appendChild(createPageFace(pages[backIndex], backIndex, 'back'));
+      } else {
+        const blank = document.createElement('div');
+        blank.className = 'face face--back face--blank';
+        leaf.appendChild(blank);
+      }
+
+      book.appendChild(leaf);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      const target = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+      if (!target || !target.dataset.spread) return;
+
+      link.dataset.spread = target.dataset.spread;
+      const pageNumber = link.querySelector('.toc-page');
+      if (pageNumber) pageNumber.textContent = target.dataset.pageIndex;
     });
   }
 
-  function updateUI() {
-    links.forEach((link) => link.classList.toggle('active', Number(link.dataset.spread) === spread));
-    progressBar.style.width = ((spread / MAX) * 100).toFixed(1) + '%';
-    prevBtn.disabled = spread === 0;
-    nextBtn.disabled = spread === MAX;
-    hint.textContent = spread === 0
-      ? 'Click on the book to open it'
-      : 'Use ← → or the side buttons to turn the pages';
+  function showLoadError(error) {
+    console.error(error);
+    const scene = document.getElementById('scene');
+    const message = document.createElement('p');
+    message.className = 'page-load-error';
+    message.setAttribute('role', 'alert');
+    message.textContent = 'The book pages could not be loaded. Open this site through a local web server, then check the page list and files. ' + error.message;
+    scene.appendChild(message);
+    document.getElementById('scene-hint').textContent = 'Unable to load book pages';
+  }
+
+  async function initialize() {
+    let pages;
     try {
-      const hash = spread === 0 ? window.location.pathname + window.location.search : '#' + IDS[spread];
-      window.history.replaceState(null, '', hash);
-    } catch (e) { /* ignore (e.g. restricted contexts) */ }
-    updateInert();
-  }
+      pages = await Promise.all(pageFiles.map(loadPage));
+      buildBook(pages);
+    } catch (error) {
+      showLoadError(error);
+      return;
+    }
 
-  function setSpread(target, instant) {
-    target = Math.max(0, Math.min(MAX, target));
-    if (target === spread && !instant) return;
+    // On small screens the CSS shows a plain stacked version.
+    const compact = window.matchMedia('(max-width: 820px), (max-height: 520px)');
+    compact.addEventListener('change', () => window.location.reload());
 
-    const from = spread;
-    const forward = target > from;
+    const scene = document.getElementById('scene');
+    const book = document.getElementById('book');
+    const cover = document.getElementById('cover');
+    const leaves = Array.from(book.querySelectorAll('.leaf'));
+    const faces = Array.from(book.querySelectorAll('.face'));
+    const links = Array.from(document.querySelectorAll('.navbar-nav .nav-link'));
+    const navCollapse = document.getElementById('navbarNav');
+    const progressBar = document.getElementById('nav-progress');
+    const prevBtn = document.querySelector('.page-turn--prev');
+    const nextBtn = document.querySelector('.page-turn--next');
+    const hint = document.getElementById('scene-hint');
 
-    if (instant) book.classList.add('no-anim');
+    // Spread 0 = closed book; each following spread reveals two pages.
+    const MAX = leaves.length - 1;
+    const IDS = [''];
+    for (let spreadIndex = 1; spreadIndex <= MAX; spreadIndex += 1) {
+      const pageIndex = spreadIndex === 1 ? 1 : spreadIndex * 2 - 2;
+      IDS[spreadIndex] = pages[pageIndex] ? pages[pageIndex].dataset.pageId || pages[pageIndex].id : '';
+    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const STAGGER = reduceMotion ? 0 : 130;
 
-    leaves.forEach((leaf, k) => {
-      const shouldBeFlipped = k < target;
-      if (shouldBeFlipped === leaf.classList.contains('is-flipped')) return;
-      // pages turn one after the other, starting from the one next to the spine
-      const order = forward ? k - from : from - 1 - k;
-      leaf.style.transitionDelay = instant ? '0ms' : order * STAGGER + 'ms';
-      leaf.classList.toggle('is-flipped', shouldBeFlipped);
-    });
+    let spread = 0;
 
-    // when closing, the book only moves back to the centre once the cover has started to close
-    const closing = target === 0;
-    book.style.transitionDelay = closing && !instant ? Math.max(from - 1, 0) * STAGGER + 'ms' : '0ms';
-    book.classList.toggle('is-open', target > 0);
-    scene.classList.toggle('is-open', target > 0);
+    function updateInert() {
+      const visible = new Set();
+      if (spread === 0) {
+        visible.add(leaves[0].querySelector('.face--front'));
+      } else {
+        visible.add(leaves[spread - 1].querySelector('.face--back'));
+        if (leaves[spread]) visible.add(leaves[spread].querySelector('.face--front'));
+      }
+      faces.forEach((face) => {
+        const isVisible = visible.has(face);
+        face.inert = !isVisible;
+        if (isVisible) face.removeAttribute('aria-hidden');
+        else face.setAttribute('aria-hidden', 'true');
+      });
+    }
 
-    spread = target;
-    updateUI();
+    function updateUI() {
+      links.forEach((link) => link.classList.toggle('active', Number(link.dataset.spread) === spread));
+      progressBar.style.width = ((spread / MAX) * 100).toFixed(1) + '%';
+      prevBtn.disabled = spread === 0;
+      nextBtn.disabled = spread === MAX;
+      hint.textContent = spread === 0
+        ? 'Click on the book to open it'
+        : 'Use ← → or the side buttons to turn the pages';
+      try {
+        const hash = spread === 0 ? window.location.pathname + window.location.search : '#' + IDS[spread];
+        window.history.replaceState(null, '', hash);
+      } catch (error) { /* ignore (e.g. restricted contexts) */ }
+      updateInert();
+    }
 
-    if (instant) {
-      void book.offsetWidth;
-      requestAnimationFrame(() => book.classList.remove('no-anim'));
+    function setSpread(target, instant) {
+      target = Math.max(0, Math.min(MAX, target));
+      if (target === spread && !instant) return;
+
+      const from = spread;
+      const forward = target > from;
+
+      if (instant) book.classList.add('no-anim');
+
+      leaves.forEach((leaf, index) => {
+        const shouldBeFlipped = index < target;
+        if (shouldBeFlipped === leaf.classList.contains('is-flipped')) return;
+        const order = forward ? index - from : from - 1 - index;
+        leaf.style.transitionDelay = instant ? '0ms' : order * STAGGER + 'ms';
+        leaf.classList.toggle('is-flipped', shouldBeFlipped);
+      });
+
+      const closing = target === 0;
+      book.style.transitionDelay = closing && !instant ? Math.max(from - 1, 0) * STAGGER + 'ms' : '0ms';
+      book.classList.toggle('is-open', target > 0);
+      scene.classList.toggle('is-open', target > 0);
+
+      spread = target;
+      updateUI();
+
+      if (instant) {
+        void book.offsetWidth;
+        requestAnimationFrame(() => book.classList.remove('no-anim'));
+      }
+    }
+
+    if (!compact.matches) {
+      cover.addEventListener('click', () => setSpread(1));
+
+      document.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-spread]');
+        if (!target) return;
+        event.preventDefault();
+        setSpread(Number(target.dataset.spread));
+        if (navCollapse.classList.contains('show') && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        }
+      });
+
+      document.querySelectorAll('[data-step]').forEach((button) => {
+        button.addEventListener('click', () => setSpread(spread + Number(button.dataset.step)));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const tag = (event.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (event.target === cover && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          setSpread(1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          setSpread(spread + 1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          setSpread(spread - 1);
+        }
+      });
+
+      const initial = IDS.indexOf(window.location.hash.slice(1));
+      if (initial > 0) setSpread(initial, true);
+      else updateUI();
     }
   }
 
-  // Everything below only applies to the 3D book
-  if (!compact.matches) {
-
-    // Open the book by clicking the cover (or Enter / Space when it has the focus)
-    cover.addEventListener('click', () => setSpread(1));
-
-    // Header links, table of contents and recipe steps: jump to a spread
-    document.addEventListener('click', (event) => {
-      const target = event.target.closest('[data-spread]');
-      if (!target) return;
-      event.preventDefault();
-      setSpread(Number(target.dataset.spread));
-      if (navCollapse.classList.contains('show') && window.bootstrap) {
-        window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
-      }
-    });
-
-    // Side buttons
-    document.querySelectorAll('[data-step]').forEach((button) => {
-      button.addEventListener('click', () => setSpread(spread + Number(button.dataset.step)));
-    });
-
-    // Keyboard
-    document.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const tag = (event.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
-      if (event.target === cover && (event.key === 'Enter' || event.key === ' ')) {
-        event.preventDefault();
-        setSpread(1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        setSpread(spread + 1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        setSpread(spread - 1);
-      }
-    });
-
-    // Open directly on a page when the URL has a hash (e.g. index.html#timing)
-    const initial = IDS.indexOf(window.location.hash.slice(1));
-    if (initial > 0) setSpread(initial, true);
-    else updateUI();
-  }
-
-  // ------------------------------------------------------
-  // Charts: fill the containers from index.html, e.g.
-  //   #chart-hubs  #chart-timing  #chart-training
-  //   #chart-backtracking  #chart-compass  #chart-recipe
-  // ------------------------------------------------------
+  initialize();
 })();

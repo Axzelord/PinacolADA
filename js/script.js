@@ -158,6 +158,53 @@
     const prevBtn = document.querySelector('.page-turn--prev');
     const nextBtn = document.querySelector('.page-turn--next');
     const hint = document.getElementById('scene-hint');
+    const graphDialog = document.getElementById('graph-dialog');
+    const graphDialogImage = document.getElementById('graph-dialog-image');
+    const graphDialogCaption = document.getElementById('graph-dialog-caption');
+
+    function openGraph(image) {
+      const figure = image.closest('.evidence-figure');
+      const caption = figure.querySelector('figcaption');
+      graphDialogImage.src = image.src;
+      graphDialogImage.alt = image.alt;
+      graphDialogCaption.textContent = caption ? caption.textContent : '';
+      graphDialog.showModal();
+    }
+
+    graphDialog.addEventListener('click', (event) => {
+      const bounds = graphDialog.getBoundingClientRect();
+      const clickedOutside = event.target === graphDialog && (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      );
+      if (clickedOutside) graphDialog.close();
+    });
+
+    document.querySelectorAll('.evidence-figure img').forEach((image) => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute('aria-label', 'Enlarge graph: ' + image.alt);
+    });
+
+    document.addEventListener('click', (event) => {
+      const image = event.target instanceof Element
+        ? event.target.closest('.evidence-figure img')
+        : null;
+      if (image) openGraph(image);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const image = event.target instanceof Element
+        ? event.target.closest('.evidence-figure img')
+        : null;
+      if (image && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openGraph(image);
+      }
+    });
 
     // Spread 0 = closed book; each following spread reveals two pages.
     const MAX = leaves.length - 1;

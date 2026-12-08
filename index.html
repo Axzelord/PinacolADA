@@ -67,6 +67,158 @@
     <button class="page-turn page-turn--prev" type="button" data-step="-1" aria-label="Previous page">‹</button>
     <button class="page-turn page-turn--next" type="button" data-step="1" aria-label="Next page">›</button>
     <p class="scene-hint" id="scene-hint">Loading book pages…</p>
+
+    <!-- Cocktail glass: ingredients are added as the chapters go by (see script.js) -->
+    <aside class="glass" id="glass" aria-label="Recipe progress">
+      <svg class="glass__svg" viewBox="14 0 192 400" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="pc-clip"><path d="M45 36 C38 100 42 160 78 205 C98 228 104 240 104 256 L116 256 C116 240 122 228 142 205 C178 160 182 100 175 36 Z"/></clipPath>
+        <linearGradient id="pc-rum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFF3EE"/><stop offset="1" stop-color="#6FD0C6"/></linearGradient>
+        <linearGradient id="pc-coconut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#F1E4C4"/></linearGradient>
+        <linearGradient id="pc-pineapple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#F4A91F"/></linearGradient>
+        <linearGradient id="pc-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#A9E0F2" stop-opacity=".38"/></linearGradient>
+        <linearGradient id="pc-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+        <radialGradient id="pc-cherry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF7B80"/><stop offset=".6" stop-color="#D6232A"/><stop offset="1" stop-color="#8E0F16"/></radialGradient>
+        <radialGradient id="pc-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD54A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient>
+        <clipPath id="pc-canopy"><path d="M-26 0 A26 22 0 0 1 26 0 Q19.5 6 13 0 Q6.5 6 0 0 Q-6.5 6 -13 0 Q-19.5 6 -26 0 Z"/></clipPath>
+        <filter id="pc-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+
+      <!-- glow that grows with the recipe -->
+      <ellipse class="glass__halo" cx="110" cy="210" rx="105" ry="150" fill="url(#pc-halo)"/>
+      <ellipse cx="110" cy="378" rx="64" ry="7" fill="#000" fill-opacity=".4" filter="url(#pc-blur)"/>
+
+      <g transform="translate(0 34)">
+        <!-- foot and stem -->
+        <path d="M60 326 C60 318 82 314 110 314 C138 314 160 318 160 326 C160 336 138 341 110 341 C82 341 60 336 60 326 Z" fill="url(#pc-glass)" stroke="#fff" stroke-opacity=".6" stroke-width="1.8"/>
+        <rect x="103" y="254" width="14" height="64" rx="4" fill="url(#pc-glass)" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+        <path d="M108 262 V312" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- back of the rim -->
+        <path d="M45 36 A65 9 0 0 1 175 36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/>
+
+        <!-- the liquids (bottom layer drawn last, so it stays visible) -->
+        <g clip-path="url(#pc-clip)">
+        <g class="layer layer--pineapple" style="--h:75">
+          <g transform="translate(0 81)">
+            <g class="wave wave--pineapple">
+              <path d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V320 H-60 Z" fill="url(#pc-pineapple)"/>
+              <path class="wave__line" d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+            </g>
+          </g>
+        </g>
+        <g class="layer layer--coconut" style="--h:55">
+          <g transform="translate(0 156)">
+            <g class="wave wave--coconut">
+              <path d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V320 H-60 Z" fill="url(#pc-coconut)"/>
+              <path class="wave__line" d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+            </g>
+          </g>
+        </g>
+        <g class="layer layer--rum" style="--h:45">
+          <g transform="translate(0 211)">
+            <g class="wave wave--rum">
+              <path d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V320 H-60 Z" fill="url(#pc-rum)"/>
+              <path class="wave__line" d="M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <!-- ice floats up while the juice rises -->
+        <g class="ice" clip-path="url(#pc-clip)">
+        <g transform="translate(88 158)">
+          <g class="ice__move" style="--t:0">
+            <g transform="rotate(-12)">
+              <rect x="-14" y="-14" width="28" height="28" rx="7" fill="url(#pc-ice)" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+              <path d="M-9 -8 L2 -9 L-8 1 Z" fill="#fff" fill-opacity=".7"/>
+              <path d="M5 9 L10 4" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(117 146)">
+          <g class="ice__move" style="--t:0.34">
+            <g transform="rotate(14)">
+              <rect x="-14" y="-14" width="28" height="28" rx="7" fill="url(#pc-ice)" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+              <path d="M-9 -8 L2 -9 L-8 1 Z" fill="#fff" fill-opacity=".7"/>
+              <path d="M5 9 L10 4" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(141 168)">
+          <g class="ice__move" style="--t:0.67">
+            <g transform="rotate(-6)">
+              <rect x="-14" y="-14" width="28" height="28" rx="7" fill="url(#pc-ice)" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+              <path d="M-9 -8 L2 -9 L-8 1 Z" fill="#fff" fill-opacity=".7"/>
+              <path d="M5 9 L10 4" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <!-- straw and parasol handle (recipe) -->
+        <g class="final final--straw">
+          <path d="M130 100 L166 -8" stroke="#fff" stroke-opacity=".92" stroke-width="7" stroke-linecap="round"/>
+          <path d="M130 100 L166 -8" stroke="#E5484D" stroke-width="7" stroke-linecap="butt" stroke-dasharray="7 9" stroke-dashoffset="-2"/>
+        </g>
+        <g class="final final--parasol-handle">
+          <g transform="translate(60 -6) rotate(-20)"><path d="M0 0 V92" stroke="#c9962b" stroke-width="2.6" stroke-linecap="round"/></g>
+        </g>
+
+        <!-- cherry -->
+        <g class="cherry"><g transform="translate(120 74)">
+          <path d="M2 -9 C5 -22 12 -29 20 -31" fill="none" stroke="#5b3a1c" stroke-width="2.4" stroke-linecap="round"/>
+          <circle r="12" fill="url(#pc-cherry)"/>
+          <ellipse cx="-4" cy="-4.5" rx="3.6" ry="2.4" fill="#fff" fill-opacity=".75" transform="rotate(-30 -4 -4.5)"/>
+        </g></g>
+
+        <!-- glass body, shine and front of the rim -->
+        <path d="M45 36 C38 100 42 160 78 205 C98 228 104 240 104 256 L116 256 C116 240 122 228 142 205 C178 160 182 100 175 36 Z" fill="url(#pc-glass)" stroke="#fff" stroke-opacity=".72" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M55 58 C50 102 54 148 82 188" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M168 66 C170 98 168 128 160 154" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="62" cy="168" r="1.8" fill="#fff" fill-opacity=".4"/><circle cx="70" cy="184" r="1.3" fill="#fff" fill-opacity=".35"/><circle cx="156" cy="176" r="1.6" fill="#fff" fill-opacity=".3"/>
+        <path d="M45 36 A65 9 0 0 0 175 36" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+
+        <!-- pineapple wedge on the rim (hubs) -->
+        <g class="wedge"><g transform="translate(160 33) rotate(14)">
+          <path d="M-4 -2 C-12 -14 -9 -26 -16 -34 C-3 -28 0 -14 -4 -2 Z" fill="#2f9e5b"/>
+          <path d="M0 -2 C-2 -16 2 -28 0 -40 C8 -30 8 -14 4 -2 Z" fill="#3fb36b"/>
+          <path d="M4 -2 C10 -12 16 -20 26 -24 C20 -12 14 -6 8 -1 Z" fill="#2f9e5b"/>
+          <path d="M-26 0 A26 26 0 0 0 26 0 Z" fill="#F6B21F" stroke="#C98A12" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M-19 0 A19 19 0 0 0 19 0 Z" fill="#FFE98A"/>
+          <path d="M0 0 V19 M-9 0 L-6 17 M9 0 L6 17" stroke="#F4A91F" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+        </g></g>
+
+        <!-- parasol canopy (recipe) -->
+        <g class="final final--parasol">
+          <g transform="translate(60 -6) rotate(-20)">
+            <g clip-path="url(#pc-canopy)">
+              <rect x="-26" y="-24" width="52" height="34" fill="#E5484D"/>
+              <rect x="-13" y="-24" width="13" height="34" fill="#FFF8E8"/>
+              <rect x="13" y="-24" width="13" height="34" fill="#FFF8E8"/>
+            </g>
+            <path d="M-26 0 A26 22 0 0 1 26 0" fill="none" stroke="#8E0F16" stroke-opacity=".35" stroke-width="1"/>
+            <circle cy="-22.5" r="2.2" fill="#c9962b"/>
+          </g>
+        </g>
+
+        <!-- sparkles (recipe) -->
+        <g class="sparkles">
+          <g transform="translate(26 24)"><path class="spark spark--1" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z"/></g>
+          <g transform="translate(196 44)"><path class="spark spark--2" d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/></g>
+          <g transform="translate(190 150)"><path class="spark spark--3" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z"/></g>
+          <g transform="translate(22 120)"><path class="spark spark--4" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z"/></g>
+        </g>
+      </g>
+    </svg>
+      <p class="glass__label" aria-live="polite">
+        <span class="glass__step" id="glass-step">Empty glass</span>
+        <span class="glass__name" id="glass-name">Open the book to start the recipe</span>
+      </p>
+      <ol class="glass__dots" aria-hidden="true">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+      </ol>
+    </aside>
   </main>
 
   <dialog class="graph-dialog" id="graph-dialog" aria-label="Enlarged graph">

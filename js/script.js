@@ -218,6 +218,55 @@
 
     let spread = 0;
 
+    // ---------- Cocktail glass: one ingredient per chapter ----------
+    // Each chapter starts on the page with this id and lasts until the next chapter
+    // starts. Its ingredient fills up spread after spread. Edit this list to change
+    // which chapter gives which ingredient (the key becomes the CSS variable --lvl-<key>).
+    const GLASS_CHAPTERS = [
+      { id: 'training',      key: 'rum',       step: 'White rum',  topic: 'Practice' },
+      { id: 'timing',        key: 'coconut',   step: 'Coconut',    topic: 'Time' },
+      { id: 'caution',       key: 'ice',       step: 'Ice',        topic: 'Categories' },
+      { id: 'hubs',          key: 'pineapple', step: 'Pineapple',  topic: 'Hubs' },
+      { id: 'path-profiles', key: 'cherry',    step: 'Cherry',     topic: 'Paths' },
+      { id: 'recipe',        key: 'final',     step: 'Cheers!',    topic: 'The recipe' }
+    ];
+    const glass = document.getElementById('glass');
+    const glassStep = document.getElementById('glass-step');
+    const glassName = document.getElementById('glass-name');
+    const glassDots = Array.from(glass.querySelectorAll('.glass__dots li'));
+    const glassChapters = GLASS_CHAPTERS
+      .map((chapter) => {
+        const target = document.getElementById(chapter.id);
+        return target && target.dataset.spread ? Object.assign({ start: Number(target.dataset.spread) }, chapter) : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.start - b.start);
+    glassChapters.forEach((chapter, index) => {
+      const next = glassChapters[index + 1];
+      chapter.end = next ? next.start - 1 : MAX;
+    });
+
+    function updateGlass() {
+      let current = null;
+      glassChapters.forEach((chapter, index) => {
+        const length = Math.max(1, chapter.end - chapter.start + 1);
+        const level = Math.max(0, Math.min(1, (spread - chapter.start + 1) / length));
+        glass.style.setProperty('--lvl-' + chapter.key, level.toFixed(3).replace(/\.?0+$/, '') || '0');
+        if (glassDots[index]) {
+          glassDots[index].classList.toggle('is-done', level >= 1);
+          glassDots[index].classList.toggle('is-current', level > 0 && level < 1);
+        }
+        if (level > 0) current = { chapter, index };
+      });
+      if (!current) {
+        glassStep.textContent = 'Empty glass';
+        glassName.textContent = 'Open the book to start the recipe';
+      } else {
+        glassStep.textContent = 'Ingredient ' + (current.index + 1) + ' of ' + glassChapters.length;
+        glassName.textContent = current.chapter.step;
+      }
+    }
+
     function updateInert() {
       const visible = new Set();
       if (spread === 0) {
@@ -247,6 +296,7 @@
         window.history.replaceState(null, '', hash);
       } catch (error) { /* ignore (e.g. restricted contexts) */ }
       updateInert();
+      updateGlass();
     }
 
     function setSpread(target, instant) {

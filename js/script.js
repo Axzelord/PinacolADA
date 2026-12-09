@@ -31,6 +31,8 @@
     'pineapple_4.html',
     'pineapple_5.html',
     'pineapple_6.html',
+    'pineapple_7.html',
+    'pineapple_8.html',
     'path_profiles_1.html',
     'path_profiles_2.html',
     'path_profiles_3.html',

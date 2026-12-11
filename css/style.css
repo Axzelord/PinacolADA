@@ -574,7 +574,7 @@ code {
 .evidence-figure--hub-grid .evidence-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 0.5fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .evidence-figure--hub-grid .evidence-pair img {
@@ -582,6 +582,25 @@ code {
   width: 100%;
   height: 100%;
   min-width: 0;
+}
+
+.evidence-figure--triple .evidence-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.evidence-figure--triple .evidence-pair img {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.evidence-figure--triple .evidence-pair img:last-child {
+  grid-column: 1 / -1;
+  width: 50%;
+  justify-self: center;
 }
 
 .dose {
@@ -600,13 +619,49 @@ code {
 }
 
 .dose--takeaway {
+  position: relative;
   background: rgba(46, 196, 182, 0.18);
   border-left-color: var(--palm);
+  padding-right: 4em;
 }
 
 .dose--takeaway .dose-label {
+  position: absolute;
+  top: 0.65em;
+  right: 0.8em;
+  margin: 0;
+  padding: 0.1em 0.35em;
   color: var(--palm-deep);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-6deg);
 }
+
+.dose--myth {
+  position: relative;
+  padding-right: 6.5em;
+  background: rgba(229, 72, 77, 0.12);
+  border-left-color: var(--cherry);
+}
+
+.dose--myth::after {
+  content: "Myth busted";
+  position: absolute;
+  top: 0.55em;
+  right: 0.65em;
+  padding: 0.1em 0.35em;
+  color: var(--cherry);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+.dose--myth p { margin: 0; }
 
 .dose-label {
   display: block;
@@ -617,6 +672,61 @@ code {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #9a6b0c;
+}
+
+.hl {
+  background: linear-gradient(transparent 58%, rgba(255, 213, 74, 0.55) 58%);
+  padding: 0 0.1em;
+}
+
+.hub-guess {
+  flex: none;
+  margin: 0.25em 0 0.5em;
+}
+
+.guess-question {
+  margin-bottom: 0.35em !important;
+  font-weight: 600;
+}
+
+.guess-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.guess-options button {
+  padding: 0.25em 0.65em;
+  color: var(--palm-deep);
+  background: var(--cream);
+  border: 1px solid var(--palm);
+  border-radius: 3px;
+  font: 600 0.85em var(--font-mono);
+  cursor: pointer;
+}
+
+.guess-options button:hover:not(:disabled),
+.guess-options button:focus-visible {
+  color: var(--cream);
+  background: var(--palm);
+}
+
+.guess-options button:focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 2px;
+}
+
+.guess-options button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.guess-result {
+  margin-top: 0.55em;
+}
+
+[data-guess-reveal][hidden] {
+  display: none !important;
 }
 
 /* ---------- Enlarged graph dialog ---------- */
@@ -903,6 +1013,30 @@ code {
   transition: opacity 0.8s ease;
 }
 
+.glass.is-myth .glass__halo {
+  fill: var(--cherry);
+  opacity: 0.8;
+}
+
+.glass.is-myth .glass__svg {
+  animation: glass-shake 0.6s ease-in-out;
+}
+
+.glass.is-tip .sparkles {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.glass.is-tip .spark {
+  animation: glass-twinkle 1.4s ease-in-out infinite;
+}
+
+@keyframes glass-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20%, 60% { transform: translateX(-3px) rotate(-1.5deg); }
+  40%, 80% { transform: translateX(3px) rotate(1.5deg); }
+}
+
 /* caption under the glass */
 .glass__label {
   margin: 0;
@@ -957,6 +1091,13 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .glass.is-myth .glass__svg {
+    animation: none !important;
+  }
+  .glass.is-tip .spark {
+    animation: none !important;
+    opacity: 1;
+  }
   .glass .layer, .glass .ice__move, .glass .cherry, .glass .wedge,
   .glass .final, .glass .sparkles, .glass__halo {
     transition-duration: 0.01s !important;
@@ -1073,5 +1214,24 @@ code {
   .evidence-figure {
     flex: none;
     min-height: 18rem;
+  }
+
+  .evidence-figure--hub-grid {
+    min-height: 30rem;
+  }
+
+  .evidence-figure--triple {
+    min-height: 40rem;
+  }
+
+  .evidence-figure--triple .evidence-pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .evidence-figure--triple .evidence-pair img:last-child {
+    grid-column: auto;
+    width: 100%;
+    justify-self: stretch;
   }
 }

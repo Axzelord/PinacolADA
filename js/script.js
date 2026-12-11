@@ -33,6 +33,10 @@
     'pineapple_6.html',
     'pineapple_7.html',
     'pineapple_8.html',
+    'pineapple_9.html',
+    'pineapple_10.html',
+    'pineapple_11.html',
+    'pineapple_12.html',
     'path_profiles_1.html',
     'path_profiles_2.html',
     'path_profiles_3.html',
@@ -208,6 +212,40 @@
       }
     });
 
+    document.addEventListener('click', (event) => {
+      const button = event.target instanceof Element
+        ? event.target.closest('[data-guess-option]')
+        : null;
+      if (!button || button.disabled) return;
+
+      const guess = button.closest('[data-guess]');
+      if (!guess || guess.dataset.guessComplete === 'true') return;
+
+      const result = guess.querySelector('[data-guess-result]');
+      const feedback = result && result.querySelector('[data-guess-feedback]');
+      const selected = button.dataset.guessOption;
+      if (!result || !feedback || (selected !== 'earth' && selected !== 'united-states')) {
+        throw new Error('The hub guess is missing a valid answer or result element.');
+      }
+
+      const reveals = Array.from(document.querySelectorAll('[data-guess-reveal]'))
+        .filter((element) => element.dataset.guessReveal === guess.dataset.guess);
+      if (reveals.length === 0) {
+        throw new Error('The hub guess has no matching result content.');
+      }
+
+      feedback.textContent = selected === 'earth' ? 'Correct!' : 'Not quite.';
+      result.hidden = false;
+      guess.dataset.guessComplete = 'true';
+      guess.querySelectorAll('[data-guess-option]').forEach((option) => {
+        option.disabled = true;
+      });
+      reveals.forEach((element) => {
+        element.hidden = false;
+      });
+      updateGlass();
+    });
+
     // Spread 0 = closed book; each following spread reveals two pages.
     const MAX = leaves.length - 1;
     const IDS = [''];
@@ -267,6 +305,8 @@
         glassStep.textContent = 'Ingredient ' + (current.index + 1) + ' of ' + glassChapters.length;
         glassName.textContent = current.chapter.step;
       }
+      glass.classList.toggle('is-myth', Boolean(document.querySelector('.face:not([aria-hidden="true"]) .dose--myth:not([hidden])')));
+      glass.classList.toggle('is-tip', Boolean(document.querySelector('.face:not([aria-hidden="true"]) .dose--takeaway')));
     }
 
     function updateInert() {

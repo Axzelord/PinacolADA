@@ -1,0 +1,32 @@
+<div class="page-content">
+  <p class="eyebrow">Part 5 · Path profiles - Results</p>
+  <section class="profile-explorer" data-profile-explorer aria-label="Path profiles by page category">
+    <figure class="chart-box evidence-figure">
+      <img
+        id="path-profile-chart"
+        data-profile-graph
+        src="data/path_profiles/hubiness.png"
+        alt="Hub path profiles for good and poor games for shortest path lengths between 2 and 5."
+        aria-describedby="path-profile-caption">
+      <figcaption id="path-profile-caption">Hub path profiles for good and poor games for shortest path lengths between 2 and 5.</figcaption>
+    </figure>
+    <div class="profile-explorer__buttons" role="group" aria-label="Choose a page category">
+      <button type="button" data-profile-select="hubs" data-image="data/path_profiles/hubiness.png" data-alt="Hub path profiles for good and poor games for shortest path lengths between 2 and 5." data-caption="Hub path profiles for good and poor games for shortest path lengths between 2 and 5." aria-controls="path-profile-chart path-profile-analysis-hubs" aria-pressed="true">Hubs</button>
+      <button type="button" data-profile-select="gateways" data-image="data/path_profiles/gatewayness.png" data-alt="Gateway path profiles for good and poor games for shortest path lengths between 2 and 5." data-caption="Gateway path profiles for good and poor games for shortest path lengths between 2 and 5." aria-controls="path-profile-chart path-profile-analysis-gateways" aria-pressed="false">Gateways</button>
+      <button type="button" data-profile-select="destinations" data-image="data/path_profiles/destinationness.png" data-alt="Destination path profiles for good and poor games for shortest path lengths between 2 and 5." data-caption="Destination path profiles for good and poor games for shortest path lengths between 2 and 5." aria-controls="path-profile-chart path-profile-analysis-destinations" aria-pressed="false">Destinations</button>
+      <button type="button" data-profile-select="peripherals" data-image="data/path_profiles/peripherality.png" data-alt="Peripheral path profiles for good and poor games for shortest path lengths between 2 and 5." data-caption="Peripheral path profiles for good and poor games for shortest path lengths between 2 and 5." aria-controls="path-profile-chart path-profile-analysis-peripherals" aria-pressed="false">Peripherals</button>
+    </div>
+    <div class="dose profile-explorer__analysis" id="path-profile-analysis-hubs" data-profile-analysis="hubs">
+      Hub path profiles are very similar to the ones obtained from the traditional hubiness metric. This confirms the previous findings and shows that both metrics grasp the same underlying hub patterns in the data.
+    </div>
+    <div class="dose profile-explorer__analysis" id="path-profile-analysis-gateways" data-profile-analysis="gateways" hidden>
+      Gateway path profiles are very similar between good and poor games (in the area between start and target) and the score stays very close to 0. This indicates that players, good or poor, do not use gateway pages consistently. There is no clear pattern associated with this page type.
+    </div>
+    <div class="dose profile-explorer__analysis" id="path-profile-analysis-destinations" data-profile-analysis="destinations" hidden>
+      Destination path profiles are very similar between good and poor games (in the area between start and target) and the score stays very close to 0. This indicates that players, good or poor, do not use destination pages consistently. There is no clear pattern associated with this page type.
+    </div>
+    <div class="dose profile-explorer__analysis" id="path-profile-analysis-peripherals" data-profile-analysis="peripherals" hidden>
+      Peripheral path profiles are very similar between good and poor games (in the area between start and target) and the score stays very close to 0. This indicates that players, good or poor, do not use peripheral pages consistently. There is no clear pattern associated with this page type.
+    </div>
+  </section>
+</div>

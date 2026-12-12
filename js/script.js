@@ -43,8 +43,16 @@
     'path_profiles_2.html',
     'path_profiles_3.html',
     'path_profiles_4.html',
+    'path_profiles_5.html',
+    'path_profiles_6.html',
+    'path_profiles_7.html',
+    'path_profiles_8.html',
+    'path_profiles_9.html',
+    'path_profiles_10.html',
     'recipe_1.html',
-    'recipe_2.html'
+    'recipe_2.html',
+    'authors_1.html',
+    'authors_2.html'
   ];
 
   async function loadPage(file) {
@@ -138,10 +146,53 @@
     message.setAttribute('role', 'alert');
     message.textContent = 'The book pages could not be loaded. Open this site through a local web server, then check the page list and files. ' + error.message;
     scene.appendChild(message);
-    document.getElementById('scene-hint').textContent = 'Unable to load book pages';
+  }
+
+  function setupWelcomeDialog() {
+    const dialog = document.getElementById('welcome-dialog');
+    const parchment = dialog.querySelector('.welcome-parchment');
+    const helpButton = document.getElementById('welcome-help');
+    const closeButton = document.getElementById('welcome-close');
+    const storageKey = 'pinacolada-welcome-seen';
+    let hasSeenWelcome = false;
+
+    try {
+      hasSeenWelcome = window.localStorage.getItem(storageKey) === 'true';
+    } catch (error) {
+      console.warn('Could not read the welcome notice preference.', error);
+    }
+
+    function showDialog() {
+      if (!dialog.open) dialog.showModal();
+    }
+
+    helpButton.addEventListener('click', showDialog);
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = parchment.getBoundingClientRect();
+      const clickedOutside = (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      );
+      if (clickedOutside) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      try {
+        window.localStorage.setItem(storageKey, 'true');
+      } catch (error) {
+        console.warn('Could not save the welcome notice preference.', error);
+      }
+    });
+
+    if (!hasSeenWelcome) showDialog();
   }
 
   async function initialize() {
+    setupWelcomeDialog();
+
     let pages;
     try {
       pages = await Promise.all(pageFiles.map(loadPage));
@@ -150,6 +201,32 @@
       showLoadError(error);
       return;
     }
+
+    document.querySelectorAll('[data-profile-explorer]').forEach((explorer) => {
+      const graph = explorer.querySelector('[data-profile-graph]');
+      const caption = explorer.querySelector('figcaption');
+      const analyses = Array.from(explorer.querySelectorAll('[data-profile-analysis]'));
+
+      explorer.querySelectorAll('[data-profile-select]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.dataset.profileSelect;
+          const analysis = analyses.find((panel) => panel.dataset.profileAnalysis === category);
+          if (!graph || !caption || !analysis || !button.dataset.image || !button.dataset.alt || !button.dataset.caption) {
+            throw new Error('The path-profile selector is missing its graph, caption, or analysis content.');
+          }
+
+          graph.src = button.dataset.image;
+          graph.alt = button.dataset.alt;
+          caption.textContent = button.dataset.caption;
+          analyses.forEach((panel) => {
+            panel.hidden = panel !== analysis;
+          });
+          explorer.querySelectorAll('[data-profile-select]').forEach((option) => {
+            option.setAttribute('aria-pressed', String(option === button));
+          });
+        });
+      });
+    });
 
     // On small screens the CSS shows a plain stacked version.
     const compact = window.matchMedia('(max-width: 820px), (max-height: 520px)');
@@ -165,7 +242,6 @@
     const progressBar = document.getElementById('nav-progress');
     const prevBtn = document.querySelector('.page-turn--prev');
     const nextBtn = document.querySelector('.page-turn--next');
-    const hint = document.getElementById('scene-hint');
     const graphDialog = document.getElementById('graph-dialog');
     const graphDialogImage = document.getElementById('graph-dialog-image');
     const graphDialogCaption = document.getElementById('graph-dialog-caption');
@@ -302,7 +378,7 @@
       });
       if (!current) {
         glassStep.textContent = 'Empty glass';
-        glassName.textContent = 'Open the book to start the recipe';
+        glassName.textContent = 'Make a PiñacolADA';
       } else {
         glassStep.textContent = 'Ingredient ' + (current.index + 1) + ' of ' + glassChapters.length;
         glassName.textContent = current.chapter.step;
@@ -332,9 +408,6 @@
       progressBar.style.width = ((spread / MAX) * 100).toFixed(1) + '%';
       prevBtn.disabled = spread === 0;
       nextBtn.disabled = spread === MAX;
-      hint.textContent = spread === 0
-        ? 'Click on the book to open it'
-        : 'Use ← → or the side buttons to turn the pages';
       try {
         const hash = spread === 0 ? window.location.pathname + window.location.search : '#' + IDS[spread];
         window.history.replaceState(null, '', hash);

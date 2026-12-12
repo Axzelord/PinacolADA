@@ -1,0 +1,19 @@
+<div class="page-content">
+  <p class="eyebrow">Part 5 · Path profiles - A new metric</p>
+  <h2>A new metric derived from hub analysis</h2>
+  <p>
+    The hubiness metric defined in the previous pages is based on a simple product of in-links and out-links, which may not fully reflect the importance of certain articles in the navigation process.
+    In this chapter, we refine the hubiness metric based on the hub analysis from the previous chapter.
+  </p>
+  <dl class="recipe-meta">
+    <dt>Four page categories</dt>
+    <dd>
+      The hub analysis identified four categories of pages based on their in and out links: <span class="hl">hubs</span>, <span class="hl">gateways</span>, <span class="hl">destinations</span>, and <span class="hl">peripherals</span>.
+      We already identified a common average pattern in the use of hubs in good and poor paths, what about the other three categories?
+    </dd>
+    <dt>Four derived metrics</dt>
+    <dd>
+      Each metric scores proximity to its category's corner: top right for hubs, bottom right for destinations, top left for gateways, and bottom left for peripherals. The score is 1 at the corner, 0 at the category boundary, and interpolated linearly between them.
+    </dd>
+  </dl>
+</div>

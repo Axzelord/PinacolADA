@@ -23,16 +23,11 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="#menu" data-spread="1">Menu</a></li>
-          <li class="nav-item"><a class="nav-link" href="#training" data-spread="2">Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="#training" data-spread="2">Experience</a></li>
           <li class="nav-item"><a class="nav-link" href="#timing" data-spread="5">Time</a></li>
-          <li class="nav-item"><a class="nav-link" href="#time-ratio" data-spread="6">Time ratio</a></li>
           <li class="nav-item"><a class="nav-link" href="#caution" data-spread="8">Categories</a></li>
-          <li class="nav-item"><a class="nav-link" href="#compass" data-spread="9">Efficiency</a></li>
           <li class="nav-item"><a class="nav-link" href="#hubs" data-spread="10">Hubs</a></li>
-          <li class="nav-item"><a class="nav-link" href="#hub-outcomes" data-spread="11">Outcomes</a></li>
-          <li class="nav-item"><a class="nav-link" href="#players" data-spread="12">Players</a></li>
           <li class="nav-item"><a class="nav-link" href="#path-profiles" data-spread="13">Paths</a></li>
-          <li class="nav-item"><a class="nav-link" href="#distance-profiles" data-spread="14">By distance</a></li>
           <li class="nav-item"><a class="nav-link" href="#recipe" data-spread="15">Recipe</a></li>
         </ul>
       </div>
@@ -40,6 +35,8 @@
     <!-- Reading progress: the glass fills up as you turn the pages -->
     <div class="nav-progress"><div class="nav-progress__bar" id="nav-progress"></div></div>
   </nav>
+
+  <button class="welcome-help" id="welcome-help" type="button" aria-label="Show the book guide" title="Show the book guide">?</button>
 
   <!-- 3D scene: a closed book that opens on click -->
   <main class="scene" id="scene">
@@ -66,7 +63,6 @@
 
     <button class="page-turn page-turn--prev" type="button" data-step="-1" aria-label="Previous page">‹</button>
     <button class="page-turn page-turn--next" type="button" data-step="1" aria-label="Next page">›</button>
-    <p class="scene-hint" id="scene-hint">Loading book pages…</p>
 
     <!-- Cocktail glass: ingredients are added as the chapters go by (see script.js) -->
     <aside class="glass" id="glass" aria-label="Recipe progress">
@@ -229,7 +225,7 @@
     </svg>
       <p class="glass__label" aria-live="polite">
         <span class="glass__step" id="glass-step">Empty glass</span>
-        <span class="glass__name" id="glass-name">Open the book to start the recipe</span>
+        <span class="glass__name" id="glass-name">Make a PiñacolADA</span>
       </p>
       <ol class="glass__dots" aria-hidden="true">
         <li></li><li></li><li></li><li></li><li></li><li></li>
@@ -237,9 +233,32 @@
     </aside>
   </main>
 
+  <dialog class="welcome-dialog" id="welcome-dialog" aria-labelledby="welcome-title">
+    <div class="welcome-dialog__sparkles" aria-hidden="true">
+      <span class="welcome-sparkle welcome-sparkle--one">✦</span>
+      <span class="welcome-sparkle welcome-sparkle--two">✧</span>
+      <span class="welcome-sparkle welcome-sparkle--three">✦</span>
+      <span class="welcome-sparkle welcome-sparkle--four">✧</span>
+    </div>
+    <article class="welcome-parchment">
+      <span class="welcome-parchment__sparkle welcome-parchment__sparkle--one" aria-hidden="true">✦</span>
+      <span class="welcome-parchment__sparkle welcome-parchment__sparkle--two" aria-hidden="true">✧</span>
+      <p class="eyebrow">A little guide for your journey</p>
+      <h2 id="welcome-title">How to explore the book</h2>
+      <ul class="welcome-parchment__tips">
+        <li>Click the book to open it.</li>
+        <li>Use ← → or the side buttons to turn the pages.</li>
+        <li>Click a graph to see it bigger.</li>
+        <li>Try the interactive buttons when they appear.</li>
+        <li>Enjoy the experience!</li>
+      </ul>
+      <button class="welcome-parchment__close" id="welcome-close" type="button">Make a piñacolADA!</button>
+    </article>
+  </dialog>
+
   <dialog class="graph-dialog" id="graph-dialog" aria-label="Enlarged graph">
     <form method="dialog">
-      <button class="graph-dialog__close" type="submit">Close graph</button>
+      <button class="graph-dialog__close" type="submit" aria-label="Close graph" title="Close graph">&times;</button>
     </form>
     <img class="graph-dialog__image" id="graph-dialog-image" alt="">
     <p class="graph-dialog__caption" id="graph-dialog-caption"></p>

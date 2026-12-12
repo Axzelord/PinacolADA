@@ -679,6 +679,38 @@ code {
   padding: 0 0.1em;
 }
 
+.recap {
+  list-style: none;
+  margin: 0.4em 0 0.2em;
+  padding: 0;
+}
+
+.recap li {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  margin-bottom: 0.4em;
+  padding: 0.4em 0.7em;
+  font-size: 0.95em;
+  background: rgba(46, 196, 182, 0.14);
+  border-left: 4px solid var(--palm);
+  border-radius: 4px;
+}
+
+.recap .recap-mark {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--palm-deep);
+}
+
+.recap li.recap--myth {
+  background: rgba(229, 72, 77, 0.1);
+  border-left-color: var(--cherry);
+}
+
+.recap li.recap--myth .recap-mark { color: var(--cherry); }
+
 .hub-guess {
   flex: none;
   margin: 0.25em 0 0.5em;

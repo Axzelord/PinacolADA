@@ -448,6 +448,11 @@ code {
 
 .page-content p { margin: 0 0 0.8em; }
 
+.page-content h3 {
+  font-size: 1.5rem;
+  color: var(--palm-deep);
+}
+
 .eyebrow {
   margin: 0 0 0.3em !important;
   font-family: var(--font-mono);

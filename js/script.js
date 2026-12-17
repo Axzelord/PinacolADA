@@ -276,7 +276,7 @@
       early: 'Keep going: at the 2nd or 3rd click, going back does not raise your chance of finishing and costs about 10% more time.',
       late: 'Go back: from the 4th click on, going back goes with about 6 more points of success. It costs about 40 s, the time of 2 clicks.',
       stuck: 'Move on: games played much slower than usual are finished only 30% of the time, against 84% much faster than usual.',
-      faster: 'Work on your pace first: slowness is 61% of the time players lose, extra clicks 39%.'
+      faster: 'Work on your pace first: slowness explains 61% of the gap to a very good player (on a log scale), extra clicks 39%.'
     };
     document.querySelectorAll('[data-coach]').forEach((coach) => {
       const text = coach.querySelector('[data-coach-text]');

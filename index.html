@@ -24,11 +24,12 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="#menu" data-spread="1">Menu</a></li>
           <li class="nav-item"><a class="nav-link" href="#training" data-spread="2">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#timing" data-spread="5">Time</a></li>
           <li class="nav-item"><a class="nav-link" href="#caution" data-spread="8">Categories</a></li>
           <li class="nav-item"><a class="nav-link" href="#hubs" data-spread="10">Hubs</a></li>
           <li class="nav-item"><a class="nav-link" href="#path-profiles" data-spread="13">Paths</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timing" data-spread="18">Time</a></li>
           <li class="nav-item"><a class="nav-link" href="#recipe" data-spread="15">Recipe</a></li>
+          <li class="nav-item"><a class="nav-link" href="#authors" data-spread="26">Meet the bartenders</a></li>
         </ul>
       </div>
     </div>
@@ -60,6 +61,19 @@
       </div>
     </div>
     <!-- /book -->
+
+    <!-- back cover, copied by script.js onto the back of the last leaf -->
+    <template id="back-cover-template">
+      <div class="cover-frame">
+        <p class="cover-ornament gold" aria-hidden="true">✦ ❦ ✦</p>
+        <p class="back-cover__title gold">Thanks for reading!</p>
+        <p class="cover-rule" aria-hidden="true"></p>
+        <p class="back-cover__text gold">Mixed and shaken by five EPFL students for the Applied Data Analysis course, 2026.</p>
+        <p class="cover-emblem" aria-hidden="true">🍹</p>
+        <p class="back-cover__fine">No pineapples were harmed in the making of this book.</p>
+        <p class="cover-small gold">Click to open again</p>
+      </div>
+    </template>
 
     <button class="page-turn page-turn--prev" type="button" data-step="-1" aria-label="Previous page">‹</button>
     <button class="page-turn page-turn--next" type="button" data-step="1" aria-label="Next page">›</button>
@@ -230,6 +244,7 @@
       <ol class="glass__dots" aria-hidden="true">
         <li></li><li></li><li></li><li></li><li></li><li></li>
       </ol>
+      <button type="button" class="glass__hint" data-shake><span class="glass__hint-icon" aria-hidden="true">🍸</span> <span class="glass__hint-text glass__hint-text--before">Shake me! I'm a cocktail, not a smoothie.</span><span class="glass__hint-text glass__hint-text--after">Shaken, not stirred. Cheers! Click to shake again.</span></button>
     </aside>
   </main>
 

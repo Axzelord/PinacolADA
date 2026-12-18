@@ -549,7 +549,8 @@
       let current = null;
       glassChapters.forEach((chapter, index) => {
         const length = Math.max(1, chapter.end - chapter.start + 1);
-        const level = Math.max(0, Math.min(1, (spread - chapter.start + 1) / length));
+        let level = Math.max(0, Math.min(1, (spread - chapter.start + 1) / length));
+        if (chapter.key === 'final' && level > 0) level = 1;
         glass.style.setProperty('--lvl-' + chapter.key, level.toFixed(3).replace(/\.?0+$/, '') || '0');
         if (glassDots[index]) {
           glassDots[index].classList.toggle('is-done', level >= 1);

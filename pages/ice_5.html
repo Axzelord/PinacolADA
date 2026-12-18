@@ -1,15 +1,23 @@
-<div class="page-content" id="category-tip-1">
-  <p class="eyebrow">Part 2 · Categories - 2.2: Choosing the next click</p>
-  <h2 style="margin-bottom: 0.3em;">Tip 2.1 (R1): Go towards the target's category</h2>
-  <p style="margin-bottom: 0.5em;">You are outside the target's category, but a link leads to it. Should you take it? We compare the clicks that follow this rule with those that do not, at the same distance: the minimum number of clicks still needed to reach the target from the current article.</p>
-  <figure class="evidence-figure" style="flex: none; margin: 0.3em auto;">
-    <img src="data/categories/figure_4.2.png" style="height: calc(var(--ph) * 0.27); width: auto;" alt="R1 by distance: difference in the share of clicks getting closer to the target between clicks that follow R1 and clicks that do not. About 20 points at 2 steps, 19 at 3 steps and 12 at 4 or more steps, with an average of 17 points.">
-  </figure>
-  <dl class="recipe-meta" style="margin: 0;">
-    <dt>How to read it</dt>
-    <dd>Above 0, the clicks that follow R1 get closer to the target more often than the others.</dd>
-    <dt>What we see</dt>
-    <dd>R1 is more efficient at every distance: <span class="hl">+20.4 percentage points</span> at 2 steps from the target, <span class="hl">+19.3</span> at 3 steps, and still <span class="hl">+11.9</span> at 4 steps or more.</dd>
+<div class="page-content" id="category-efficiency">
+  <p class="eyebrow">Part 2 · Categories - 2.1: Categories in better games</p>
+  <h3>2.1.2: Efficient paths contain more Geography</h3>
+  <p>For completed games, we measure navigation efficiency with excess clicks, as in Part 1: the actual clicks minus the shortest possible path length. Here, we do not count the clicks undone by going back. We compare the most efficient games (0 excess clicks) with the least efficient ones (3 or more).</p>
+  <dl class="recipe-meta">
+    <dt>Example</dt>
+    <dd>The shortest possible path from the start to the target has 3 clicks.
+      <svg viewBox="0 0 420 98" role="img" aria-label="Example with a shortest possible path of 3 clicks: a game finished in 3 clicks has 0 excess clicks, and a game finished in 6 clicks has 3 excess clicks." style="flex: none; display: block; width: 100%; margin: 0.3em 0 0;">
+        <path d="M14 22 L132 22" stroke="var(--palm-deep)" stroke-width="2"/>
+        <circle cx="14" cy="22" r="8" fill="#fffaf0" stroke="var(--gold)" stroke-width="2"/><circle cx="53" cy="22" r="8" fill="#fffaf0" stroke="var(--palm)" stroke-width="2"/><circle cx="93" cy="22" r="8" fill="#fffaf0" stroke="var(--palm)" stroke-width="2"/><circle cx="132" cy="22" r="8" fill="var(--palm)" stroke="var(--palm)" stroke-width="2"/>
+        <text x="270" y="19" font-size="13" font-weight="600" fill="var(--palm)">3 clicks: 0 excess clicks</text><text x="270" y="35" font-size="12" fill="var(--muted)">most efficient games</text>
+        <path d="M14 72 L250 72" stroke="var(--palm-deep)" stroke-width="2"/>
+        <circle cx="14" cy="72" r="8" fill="#fffaf0" stroke="var(--gold)" stroke-width="2"/><circle cx="53" cy="72" r="8" fill="#fffaf0" stroke="var(--palm)" stroke-width="2"/><circle cx="93" cy="72" r="8" fill="#fffaf0" stroke="var(--palm)" stroke-width="2"/><circle cx="132" cy="72" r="8" fill="#fffaf0" stroke="var(--cherry)" stroke-width="2"/><circle cx="171" cy="72" r="8" fill="#fffaf0" stroke="var(--cherry)" stroke-width="2"/><circle cx="211" cy="72" r="8" fill="#fffaf0" stroke="var(--cherry)" stroke-width="2"/><circle cx="250" cy="72" r="8" fill="var(--palm)" stroke="var(--palm)" stroke-width="2"/>
+        <text x="270" y="69" font-size="13" font-weight="600" fill="var(--cherry)">6 clicks: 3 excess clicks</text><text x="270" y="85" font-size="12" fill="var(--muted)">least efficient games</text>
+      </svg>
+    </dd>
+    <dt>Equal-weight average over distances</dt>
+    <dd>The most efficient games contain more Geography (<span class="hl">+12.8 percentage points</span>) and less Science (<span class="hl">−5.6</span>). The other differences are below 3 points.</dd>
+    <dt>Careful</dt>
+    <dd>This is an association, not a cause. Geography articles may simply have more links, and skilled players may prefer some categories.</dd>
   </dl>
-  <div class="dose dose--takeaway"><span class="dose-label">Tip</span>Guess the category of your target. As soon as a link leads to this category, take it: this is a good choice at any point in the game.</div>
+  <div class="dose dose--takeaway"><span class="dose-label">Takeaway</span>The most efficient games contain more Geography. This is a possible lead for shorter paths, not a proven strategy.</div>
 </div>

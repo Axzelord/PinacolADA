@@ -1,15 +1,16 @@
-<div class="page-content" id="category-tip-3">
+<div class="page-content" id="category-rules">
   <p class="eyebrow">Part 2 · Categories - 2.2: Choosing the next click</p>
-  <h2 style="margin-bottom: 0.3em;">Tip 2.3 (R3): No link to the target's category? Go through Geography</h2>
-  <p style="margin-bottom: 0.5em;">No link leads to the target's category, but at least one leads to Geography. In 2.1, Geography was a possible lead for efficient games: can it help here? Again, we compare the clicks that follow this rule with those that do not, at the same distance.</p>
-  <figure class="evidence-figure" style="flex: none; margin: 0.3em auto;">
-    <img src="data/categories/figure_4.4.png" style="height: calc(var(--ph) * 0.27); width: auto;" alt="R3 by distance: difference in the share of clicks getting closer to the target between clicks that go to a Geography article and clicks that do not. About 5 points at 2 steps, 21 at 3 steps and 19 at 4 or more steps, with an average of 15 points.">
-  </figure>
-  <dl class="recipe-meta" style="margin: 0;">
-    <dt>How to read it</dt>
-    <dd>Above 0, the clicks that follow R3 get closer to the target more often than the others.</dd>
-    <dt>What we see</dt>
-    <dd>R3 is more efficient at every distance, but mostly far from the target: <span class="hl">+21.2 percentage points</span> at 3 steps and <span class="hl">+18.9</span> at 4 steps or more, against only <span class="hl">+4.8</span> at 2 steps.</dd>
+  <h2>2.2: Choosing the next click</h2>
+  <p>We now look at each click, in completed and unfinished games. The game shows the title of the target, but not its category. With the 14 categories from the introduction in mind, you can often guess it: Juice, for example, suggests Everyday life. We test three simple rules:</p>
+  <table class="table table-sm table-bordered" style="--bs-table-bg: transparent; --bs-table-border-color: #b9a57c; margin: 0.6em 0;">
+    <tr><th>Rule</th><th>When does it apply?</th><th>What do you click on?</th></tr>
+    <tr><td><strong>R1: go towards the target's category</strong></td><td>You are outside the target's category, but a link leads to it.</td><td>A link to the target's category</td></tr>
+    <tr><td><strong>R2: stay in the target's category</strong></td><td>You are already in the target's category, and a link stays in it.</td><td>Another link in this category</td></tr>
+    <tr><td><strong>R3: go through Geography</strong></td><td>No link leads to the target's category, but at least one leads to Geography.</td><td>A link to a Geography article</td></tr>
+  </table>
+  <p>For R3, we leave out the games whose target is in Geography.</p>
+  <dl class="recipe-meta">
+    <dt>When does a rule help?</dt>
+    <dd>In 2.1, the most efficient games had no excess clicks: every click brought the player one step closer to the target. So we call a click efficient if it brings you one step closer. For each rule, we compare the clicks that follow it with those that do not, at the same distance: the minimum number of clicks still needed to reach the target from the current article. We leave out the clicks made one step away from the target, where the only efficient click is the target itself.</dd>
   </dl>
-  <div class="dose dose--takeaway"><span class="dose-label">Tip</span>When no link leads to the target's category, take a Geography link, especially if the target still seems far.</div>
 </div>

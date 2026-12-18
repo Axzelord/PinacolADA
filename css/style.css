@@ -30,10 +30,10 @@
 
   --header-h: 48px;
   --sidebar-w: 152px;
-  --glass-w: clamp(124px, 11vw, 190px); /* width of the right column that holds the cocktail glass */
+  --glass-w: clamp(136px, 12vw, 210px); /* width of the right column that holds the cocktail glass */
 
   /* page size: use the space beside the sidebar while keeping both pages in view */
-  --ph: min(calc(100vh - 72px), 960px, calc((100vw - var(--sidebar-w) - var(--glass-w) - 72px) / 1.56));
+  --ph: min(calc(100vh - 120px), 1100px, calc((100vw - var(--sidebar-w) - var(--glass-w) - 40px) / 1.56));
   --pw: calc(var(--ph) * 0.78);
 
   --font-main:  'EB Garamond', Georgia, serif;
@@ -546,8 +546,10 @@ code {
   flex: none;
   margin: 0;
   text-align: left;
-  font-size: 0.75em;
-  line-height: 1.3;
+  font-family: var(--font-main);
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .profile-explorer {
@@ -666,7 +668,7 @@ code {
 }
 
 .dose em {
-  font-style: italic;
+  font-style: normal;
   text-transform: none;
 }
 
@@ -674,7 +676,7 @@ code {
   position: relative;
   background: rgba(46, 196, 182, 0.18);
   border-left-color: var(--palm);
-  padding-right: 4em;
+  padding-right: 7em;
 }
 
 .dose--takeaway .dose-label {
@@ -1080,7 +1082,7 @@ code {
   color: var(--cherry);
 }
 
-.recipe-steps a { font-weight: 600; }
+.recipe-steps a { font-weight: 600; color: var(--cherry); }
 
 /* ---------- Page turn buttons & hint ---------- */
 .page-turn {
@@ -1106,8 +1108,11 @@ code {
   transition: opacity 0.4s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.page-turn--prev { left: 1.25rem; }
-.page-turn--next { right: calc(var(--glass-w) + 1.25rem); }
+.page-turn--prev,
+.page-turn--next { top: auto; bottom: 0.9rem; transform: none; }
+/* below the book, around its centre, so they never cover the text */
+.page-turn--prev { left: calc((100% - var(--glass-w)) / 2 - 3.75rem); }
+.page-turn--next { left: calc((100% - var(--glass-w)) / 2 + 0.75rem); }
 
 .scene.is-open .page-turn {
   opacity: 1;
@@ -1208,10 +1213,11 @@ code {
 }
 
 /* garnishes fall onto the drink */
+/* like the parasol: the cherry comes down a little on each spread of its chapter */
 .glass .cherry {
   opacity: clamp(0, calc(var(--lvl-cherry) * 40), 1);
-  transform: translateY(calc((1 - var(--lvl-cherry)) * -120px));
-  transition: transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.4s ease;
+  transform: translateY(calc((1 - var(--lvl-cherry)) * -60px));
+  transition: transform 1s cubic-bezier(0.34, 1.35, 0.64, 1) 0.15s, opacity 0.5s ease 0.15s;
 }
 .glass .wedge {
   --a: clamp(0, calc((var(--lvl-pineapple) - 0.9) * 10), 1);
@@ -1231,8 +1237,9 @@ code {
   transform-box: fill-box;
   transform-origin: center;
 }
-.glass .sparkles { opacity: var(--lvl-final); transition: opacity 0.6s ease 0.6s; }
-.glass[style*="--lvl-final: 1"] .spark { animation: glass-twinkle 2.2s ease-in-out infinite; }
+.glass .sparkles { opacity: 0; transition: opacity 0.6s ease 0.6s; }
+.glass.is-mixed .sparkles { opacity: 1; }
+.glass.is-mixed .spark { animation: glass-twinkle 2.2s ease-in-out infinite; }
 .glass .spark--2 { animation-delay: 0.5s !important; }
 .glass .spark--3 { animation-delay: 1.1s !important; }
 .glass .spark--4 { animation-delay: 1.6s !important; }
@@ -1247,22 +1254,78 @@ code {
   transition: opacity 0.8s ease;
 }
 
-.glass.is-myth .glass__halo {
-  fill: var(--cherry);
-  opacity: 0.8;
-}
-
 .glass.is-myth .glass__svg {
   animation: glass-shake 0.6s ease-in-out;
 }
 
-.glass.is-tip .sparkles {
+.glass.is-mixed.is-tip .sparkles {
   opacity: 1;
   transition-delay: 0s;
 }
 
-.glass.is-tip .spark {
+.glass.is-mixed.is-tip .spark {
   animation: glass-twinkle 1.4s ease-in-out infinite;
+}
+
+/* last chapter: the layers stay apart until the reader shakes the glass (.is-mixed, set by script.js) */
+.glass:not(.is-mixed) .layer--blend { opacity: 0; }
+
+/* once the cocktail is mixed, the glass sways gently from side to side */
+.glass.is-mixed .glass__svg {
+  transform-origin: 50% 85%;
+  animation: glass-sway 3.5s ease-in-out infinite;
+}
+@keyframes glass-sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+
+/* click the glass to shake the cocktail (last chapter only) */
+.glass.is-final .glass__svg { pointer-events: auto; cursor: pointer; }
+.glass.is-shaking .glass__svg {
+  transform-origin: 50% 85%;
+  animation: glass-shaker 0.9s ease-in-out;
+}
+/* hint under the glass, shown on the last chapter; its little cocktail wiggles from time to time */
+.glass__hint {
+  display: none;
+  max-width: 100%;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--coconut);
+  opacity: 0.75;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.glass__hint:hover { opacity: 1; color: var(--pina-yellow); }
+.glass.is-final .glass__hint { display: block; }
+.glass__hint-icon { display: inline-block; animation: glass-hint-wiggle 4s ease-in-out infinite; }
+.glass__hint-text--after,
+.glass.is-mixed .glass__hint-text--before { display: none; }
+.glass.is-mixed .glass__hint-text--after { display: inline; }
+@keyframes glass-hint-wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  84% { transform: rotate(-20deg); }
+  88% { transform: rotate(18deg); }
+  92% { transform: rotate(-12deg); }
+  96% { transform: rotate(8deg); }
+}
+
+@keyframes glass-shaker {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  12% { transform: translateY(-10px) rotate(-12deg); }
+  25% { transform: translateY(-4px) rotate(10deg); }
+  38% { transform: translateY(-10px) rotate(-10deg); }
+  51% { transform: translateY(-4px) rotate(8deg); }
+  64% { transform: translateY(-7px) rotate(-6deg); }
+  77% { transform: translateY(-2px) rotate(4deg); }
+  89% { transform: translateY(0) rotate(-2deg); }
 }
 
 @keyframes glass-shake {
@@ -1328,7 +1391,7 @@ code {
   .glass.is-myth .glass__svg {
     animation: none !important;
   }
-  .glass.is-tip .spark {
+  .glass.is-mixed .spark {
     animation: none !important;
     opacity: 1;
   }
@@ -2902,3 +2965,101 @@ code {
   color: #8b7958;
   margin: 0;
 }
+/* ---------- Part 5: title of the time coach ---------- */
+.time-calc__title {
+  margin: 0 0 0.4em !important;
+  font-family: var(--font-title);
+  font-size: 1.15em;
+  color: var(--palm-deep);
+}
+
+/* ---------- Part 5 extras: natural-size figure, time coach, music ---------- */
+.evidence-figure--natural { flex: none; }
+.evidence-figure--natural img { flex: none; height: auto; }
+.time-coach { flex: 1; display: flex; flex-direction: column; gap: 0.6em; pointer-events: auto; }
+.time-coach__options { flex-direction: column; align-items: stretch; }
+.time-coach__options button { text-align: left; }
+.time-coach__options button.is-selected { color: #fff; background: var(--cherry); border-color: var(--cherry); }
+.time-coach__answer { min-height: 5.5em; }
+.music-toggle {
+  align-self: flex-start;
+  margin: 0.2em 0 0.8em;
+  padding: 0.35em 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: #fff;
+  background: var(--cherry);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.music-toggle:hover { background: var(--palm-deep); }
+.closing-tune__label {
+  margin: 0.2em 0 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--cherry);
+}
+.closing-tune {
+  width: 100%;
+  height: 80px;
+  margin: 0.2em 0 0.8em;
+  border: 0;
+  border-radius: 12px;
+  pointer-events: auto;
+}
+
+/* ---------- Back cover: after the last page, the book closes on its back ---------- */
+/* the turned leaves sit left of the spine: slide them back to the centre and tilt the other way */
+.book.is-back,
+.book.is-back:hover {
+  transform: rotateX(5deg) rotateY(16deg) translateX(var(--pw));
+}
+.book-back, .book-edge { transition: opacity 0.4s ease; }
+.book.is-back .book-back,
+.book.is-back .book-edge { opacity: 0; }
+.book.is-back .book-shadow {
+  left: -98%;
+  right: 104%;
+}
+
+.face.face--back-cover {
+  cursor: pointer;
+  border-radius: 12px 4px 4px 12px;
+  background-color: var(--leather);
+  background-image:
+    var(--noise),
+    radial-gradient(ellipse at 72% 18%, rgba(255, 255, 255, 0.12), transparent 55%),
+    radial-gradient(ellipse at 15% 95%, rgba(0, 0, 0, 0.4), transparent 60%),
+    linear-gradient(225deg, #6e3b22, #4a2314 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+.face--back-cover:focus-visible {
+  outline: 3px solid var(--pina-yellow);
+  outline-offset: 4px;
+}
+/* hinge groove, on the right when the book is seen from the back */
+.face--back-cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 6%;
+  width: 10px;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.35));
+}
+.face--back-cover .cover-frame { left: 7%; right: 13%; }
+.back-cover__title { margin: 0.4em 0 0; font-size: 2.6em; line-height: 1.1; }
+.back-cover__text { margin: 0; max-width: 85%; font-size: 1.3em; line-height: 1.4; }
+.face--back-cover .cover-emblem { margin: 0.8em 0 0.6em; }
+.back-cover__fine {
+  margin: 0.5em 0 1.4em;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.05em;
+  color: #e9d9b0;
+  opacity: 0.8;
+}
+

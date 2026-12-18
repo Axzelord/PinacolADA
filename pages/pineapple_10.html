@@ -1,17 +1,25 @@
 <div class="page-content">
   <p class="eyebrow">Part 3 · Hub analysis - Tip 3.4: Use hubs, but not only hubs</p>
-  <figure class="chart-box evidence-figure evidence-figure--pair evidence-figure--pineapple-2 evidence-figure--triple">
-    <div class="evidence-pair">
+  <section class="profile-explorer" data-view-explorer aria-label="Success by share of hub clicks, under three comparisons">
+    <figure class="chart-box evidence-figure" data-view-panel="distance" id="hub-view-distance">
       <img src="data/hub/figure_4.34.png" alt="Success gap at equal distance by share of clicks on hubs. Games with no hub click are at about -25 points. Games with 1 to 49 percent and 50 to 99 percent of hub clicks are at about +3.7 and +3.3. Games with only hub clicks are at about -0.6, with an interval that includes 0.">
+      <figcaption>Success by share of clicks on hubs, compared with games of the same distance. The grey bars are 95% intervals; the red line is the average of the comparison group.</figcaption>
+    </figure>
+    <figure class="chart-box evidence-figure" data-view-panel="pair" id="hub-view-pair" hidden>
       <img src="data/hub/figure_4.35.png" alt="Same comparison for games with the same start and target. No hub click: about -24 points. 1 to 49 percent of hub clicks: about +12. 50 to 99 percent: about +5. Only hubs: about -7.">
+      <figcaption>Success by share of clicks on hubs, compared with games with the same start and target. The grey bars are 95% intervals; the red line is the average of the comparison group.</figcaption>
+    </figure>
+    <figure class="chart-box evidence-figure" data-view-panel="player" id="hub-view-player" hidden>
       <img src="data/hub/figure_4.37.png" alt="Same comparison, with each game compared with the other games of the same player at the same distance. No hub click: about -17 points. 1 to 49 percent: about +2. 50 to 99 percent: about +1.5. Only hubs: about +0.5.">
+      <figcaption>Success by share of clicks on hubs, compared with the same player's other games at the same distance. The grey bars are 95% intervals; the red line is the average of the comparison group.</figcaption>
+    </figure>
+    <div class="profile-explorer__buttons" role="group" aria-label="Choose how games are compared">
+      <button type="button" data-view-select="distance" aria-controls="hub-view-distance" aria-pressed="true">Same distance</button>
+      <button type="button" data-view-select="pair" aria-controls="hub-view-pair" aria-pressed="false">Same start and target</button>
+      <button type="button" data-view-select="player" aria-controls="hub-view-player" aria-pressed="false">Same player</button>
     </div>
-    <figcaption>
-      <ul class="pineapple-2-caption-list">
-        <li>Top row: success by share of clicks on hubs, compared with games of the same distance (left) and games with the same start and target (right).</li>
-        <li>Bottom row: the same comparison against the same player's other games at the same distance. The grey bars are 95% intervals; the red line is the average for the comparison group.</li>
-      </ul>
-    </figcaption>
-  </figure>
-  <div class="dose"><em>Look at the left dot of each graph: games without any hub click are far below the red line. Then look at the right dot: with only hubs, the success is no longer above the mixed games.</em></div>
+    <div class="dose" data-view-panel="distance"><em>Look at the left dot: games without any hub click are far below the red line (about -25 points). Games mixing hubs and other pages are at about +3 to +4. With only hubs (right dot), success is near average, with no clear difference.</em></div>
+    <div class="dose" data-view-panel="pair" hidden><em>With an identical start and target the pattern is sharper: no hub at all is still about -24 points, a mix with few hubs is at about +12 and a mix with many at about +5, but only hubs drops to about -7. Hubs only is below the mixed games.</em></div>
+    <div class="dose" data-view-panel="player" hidden><em>Comparing each player with themselves gives a similar but smaller pattern: about -17 points with no hub, +1 to +2 with some hubs. So it is not just stronger players using more hubs.</em></div>
+  </section>
 </div>

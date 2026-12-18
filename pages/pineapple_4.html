@@ -1,16 +1,19 @@
 <div class="page-content">
   <p class="eyebrow">Part 3 · Hub analysis - Tip 3.1: When to use a hub</p>
-  <figure class="chart-box evidence-figure evidence-figure--pair evidence-figure--pineapple-2">
-    <div class="evidence-pair">
+  <section class="profile-explorer" data-view-explorer aria-label="Hubs and success by click number">
+    <figure class="chart-box evidence-figure" data-view-panel="usage" id="hub-view-usage">
       <img src="data/hub/figure_4.6.png" alt="Share of clicks landing on a hub by click number and by progress in the game: finished games use more hubs than abandoned ones in the first clicks, and the share falls from about 74 percent at click 2 to about 50 percent after click 8.">
+      <figcaption>Share of clicks landing on a hub by click number (left) and by progress in the game (right), finished games in green and abandoned ones in red.</figcaption>
+    </figure>
+    <figure class="chart-box evidence-figure" data-view-panel="success" id="hub-view-success" hidden>
       <img src="data/hub/figure_4.7.png" alt="Success gap compared with games of the same distance, depending on whether click k is a hub, by click number and by relative progress: with a hub at clicks 1 to 5 the gap is 2 to 5 points higher than without, and the two lines cross around click 7.">
+      <figcaption>Success compared with games of the same distance, depending on whether click k is a hub (red) or not (grey), by click number (left) and by progress in the game (right). Finished and abandoned games are compared over the period when both were recorded (2011–2014).</figcaption>
+    </figure>
+    <div class="profile-explorer__buttons" role="group" aria-label="Choose a graph">
+      <button type="button" data-view-select="usage" aria-controls="hub-view-usage" aria-pressed="true">Hub use</button>
+      <button type="button" data-view-select="success" aria-controls="hub-view-success" aria-pressed="false">Success gap</button>
     </div>
-    <figcaption>
-      <ul class="pineapple-2-caption-list">
-        <li>Top: share of clicks landing on a hub by click number (left) and by progress in the game (right), finished games in green and abandoned ones in red.</li>
-        <li>Bottom: success compared with games of the same distance, depending on whether click k is a hub (red) or not (grey), by click number (left) and by progress in the game (right). Finished and abandoned games are compared over the period when both were recorded (2011–2014).</li>
-      </ul>
-    </figcaption>
-  </figure>
-  <div class="dose"><em>Check the bottom left graph: for clicks 1 to 5 the red line is above the grey one, then the lines cross around click 7. Only the distance between the two lines matters, not their height. The top graph shows why: everyone uses fewer hubs as the game goes on, since they try to reach a specific target. Counted in relative progress, the advantage of hubs is less impressive: they are ahead by 1 to 4 points only from about 40% of the game on. Ignore the drop at 100% in the bottom right graph: it probably comes from how the last click is counted, not from the players.</em></div>
+    <div class="dose" data-view-panel="usage"><em>Everyone uses fewer hubs as the game goes on, since they try to reach a specific target: the share falls from about 74% at click 2 to about 50% after click 8. In the first clicks, finished games (green) use more hubs than abandoned ones (red).</em></div>
+    <div class="dose" data-view-panel="success" hidden><em>Look at the left graph: for clicks 1 to 5 the red line is above the grey one, then the lines cross around click 7. Only the distance between the two lines matters, not their height. Counted in relative progress (right graph), the advantage of hubs is less impressive: they are ahead by 1 to 4 points only from about 40% of the game on. Ignore the drop at 100%: it probably comes from how the last click is counted, not from the players.</em></div>
+  </section>
 </div>

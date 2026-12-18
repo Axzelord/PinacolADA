@@ -59,6 +59,8 @@
     'path_profiles_8.html',
     'path_profiles_9.html',
     'path_profiles_10.html',
+    'path_profiles_11.html',
+    'path_profiles_12.html',
     'coconut_1.html',
     'coconut_2.html',
     'coconut_3.html',

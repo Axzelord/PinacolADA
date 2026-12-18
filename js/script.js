@@ -352,6 +352,7 @@
 
           graph.src = button.dataset.image;
           graph.alt = button.dataset.alt;
+          graph.setAttribute('aria-label', 'Enlarge graph: ' + button.dataset.alt);
           caption.textContent = button.dataset.caption;
           analyses.forEach((panel) => {
             panel.hidden = panel !== analysis;
@@ -359,6 +360,28 @@
           explorer.querySelectorAll('[data-profile-select]').forEach((option) => {
             option.setAttribute('aria-pressed', String(option === button));
           });
+        });
+      });
+    });
+
+    // ---------- Hub explorers (Part 3): buttons switch graph + text ----------
+    document.querySelectorAll('[data-view-explorer]').forEach((explorer) => {
+      const buttons = Array.from(explorer.querySelectorAll('[data-view-select]'));
+      const panels = Array.from(explorer.querySelectorAll('[data-view-panel]'));
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const view = button.dataset.viewSelect;
+          if (!panels.some((panel) => panel.dataset.viewPanel === view)) {
+            throw new Error('The view selector has no matching graph or text.');
+          }
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.viewPanel !== view;
+          });
+          buttons.forEach((option) => {
+            option.setAttribute('aria-pressed', String(option === button));
+          });
+          fitPages();
         });
       });
     });

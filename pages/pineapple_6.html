@@ -1,16 +1,21 @@
 <div class="page-content">
   <p class="eyebrow">Part 3 · Hub analysis - Myth 3.2: More popular is not always more helpful</p>
-  <figure class="chart-box evidence-figure evidence-figure--pair evidence-figure--pineapple-2" data-guess-reveal="hub-success" hidden>
-    <div class="evidence-pair">
-      <img src="data/hub/figure_4.8bc.png" alt="Two panels. (b) The ten hubs most associated with success, from Frog at about +45 points to Rwanda at about +30, with wide 95 percent intervals. (c) The ten hubs most associated with failure, from Madrid at about -38 points to Palace of Westminster at about -26.">
-      <img src="data/hub/figure_4.10.png" alt="Left: each hub's success gap at equal shortest-path distance against its gap for identical start-target pairs, with a Spearman correlation of 0.44. Right: the best hubs (Fruit, Bird, Lion, Periodic table) and the worst hubs (Dog, Chicago, Age of Enlightenment) under the strictest control, with wide 95 percent intervals.">
-    </div>
-    <figcaption>
-      <ul class="pineapple-2-caption-list">
-        <li>Top: the hubs most associated with success (green) and with failure (red), compared with games of the same difficulty. The black bars are 95% intervals: they are wide when a hub has few games.</li>
-        <li>Bottom: (a) each hub's gap at equal difficulty against its gap with the same start and target (blue = interval excludes 0). (b) the best and worst hubs under this strictest control.</li>
-      </ul>
-    </figcaption>
-  </figure>
-  <div class="dose" data-guess-reveal="hub-success" hidden><em>In the top graphs, look at the width of the black bars: with few games, the gap of a hub is unreliable. In the bottom graphs, the two ways of measuring difficulty roughly agree (correlation 0.44), and the best hubs are more reliable than the worst ones.</em></div>
+  <div data-guess-reveal="hub-success" hidden>
+    <section class="profile-explorer" data-view-explorer aria-label="Best and worst hubs, and robustness check">
+      <figure class="chart-box evidence-figure" data-view-panel="ranking" id="hub-view-ranking">
+        <img src="data/hub/figure_4.8bc.png" alt="Two panels. (b) The ten hubs most associated with success, from Frog at about +45 points to Rwanda at about +30, with wide 95 percent intervals. (c) The ten hubs most associated with failure, from Madrid at about -38 points to Palace of Westminster at about -26.">
+        <figcaption>The hubs most associated with success (green) and with failure (red), compared with games of the same difficulty. The black bars are 95% intervals: they are wide when a hub has few games.</figcaption>
+      </figure>
+      <figure class="chart-box evidence-figure" data-view-panel="robust" id="hub-view-robust" hidden>
+        <img src="data/hub/figure_4.10.png" alt="Left: each hub's success gap at equal shortest-path distance against its gap for identical start-target pairs, with a Spearman correlation of 0.44. Right: the best hubs (Fruit, Bird, Lion, Periodic table) and the worst hubs (Dog, Chicago, Age of Enlightenment) under the strictest control, with wide 95 percent intervals.">
+        <figcaption>(a) Each hub's gap at equal difficulty against its gap with the same start and target (blue = interval excludes 0). (b) The best and worst hubs under this strictest control.</figcaption>
+      </figure>
+      <div class="profile-explorer__buttons" role="group" aria-label="Choose a graph">
+        <button type="button" data-view-select="ranking" aria-controls="hub-view-ranking" aria-pressed="true">Best and worst hubs</button>
+        <button type="button" data-view-select="robust" aria-controls="hub-view-robust" aria-pressed="false">Can we trust it?</button>
+      </div>
+      <div class="dose" data-view-panel="ranking"><em>Look at the width of the black bars: with few games, the gap of a hub is unreliable.</em></div>
+      <div class="dose" data-view-panel="robust" hidden><em>The two ways of measuring difficulty roughly agree (correlation 0.44), and the best hubs are more reliable than the worst ones.</em></div>
+    </section>
+  </div>
 </div>

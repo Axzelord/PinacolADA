@@ -6,7 +6,7 @@
   </p>
   <dl class="recipe-meta">
     <dt>Hubiness metric</dt>
-    <dd>The hubiness of an article is calculated as the product of its in-links and out-links. This definition leads to a distribution that is left-skewed, so a log transformation is further applied.</dd>
+    <dd>The hubiness of an article is calculated as the product of its in-links and out-links. This definition leads to a distribution that is right-skewed, so a log transformation is further applied.</dd>
     <dt>Efficiency ratio</dt>
     <dd>To compare good path profiles and poor path profiles, we define an efficiency ratio as the ratio of the score (number of clicks when backtracking actions have been processed) over the lowest score achievable. A game is then defined as <span class="hl">good</span> when it is finished and its efficiency ratio is 1.0 (optimal in fact), and it is defined as <span class="hl">poor</span> when it is above 3.0 (meaning the player finished or abandoned the game with at least 3 times more clicks than it was optimally possible).</dd>
   </dl>

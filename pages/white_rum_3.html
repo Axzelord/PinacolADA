@@ -1,14 +1,143 @@
 <div class="page-content" id="cohort">
-  <div class="ingredient-icon" aria-hidden="true">🥃</div>
-  <p class="eyebrow">1.2 · Check a fixed cohort</p>
-  <h2>Do frequent players improve?</h2>
-  <p>To reduce the effect of changing players, the analysis follows the same frequent identifiers across their first 30 games.</p>
-  <dl class="recipe-meta">
-    <dt>Result</dt>
-    <dd>Mean excess clicks still fluctuate; the median stays at 2 for most attempts.</dd>
-    <dt>Precision</dt>
-    <dd>Confidence intervals overlap substantially.</dd>
-    <dt>Interpretation</dt>
-    <dd>Even in this cohort, there is no clear downward trend.</dd>
-  </dl>
+  
+  <p class="eyebrow">1.2 · Navigation efficiency</p>
+
+  <h2>Winning more, but playing better?</h2>
+
+  <p class="player-efficiency-intro">
+    Winning more does not necessarily mean navigating
+    better. For completed games, we measure efficiency
+    using excess clicks.
+  </p>
+
+  <div class="player-metric-formula">
+    <i>EC</i> =
+    <i>N</i><sub>clicks</sub> −
+    <i>d</i><sub>shortest</sub>
+  </div>
+
+  <p class="player-metric-definition">
+    Actual clicks minus the shortest possible path length.
+  </p>
+
+  <section class="player-route-demo">
+
+    <p class="player-demo-title">
+      How efficient is your route?
+    </p>
+
+    <p class="player-demo-description">
+      Imagine a game where the shortest possible
+      route takes 3 clicks.
+    </p>
+
+    <div class="player-slider-header">
+      <label for="player-click-slider">
+        Your number of clicks
+      </label>
+
+      <output id="player-click-count">5</output>
+    </div>
+
+    <input type="range"
+           id="player-click-slider"
+           min="3"
+           max="10"
+           step="1"
+           value="5">
+
+    <div class="player-route-labels">
+      <span>Start</span>
+      <span>Target</span>
+    </div>
+
+    <div id="player-route-visual"
+         class="player-route-visual">
+    </div>
+
+    <div class="player-route-legend">
+      <span class="player-legend-minimum">
+        Minimum click count
+      </span>
+
+      <span class="player-legend-excess">
+        Excess clicks
+      </span>
+    </div>
+
+    <div class="dose player-route-result">
+
+      <span class="dose-label">Excess clicks</span>
+
+      <div id="player-excess-formula">
+        5 − 3 = 2
+      </div>
+
+      <span id="player-excess-feedback">
+        You used 2 more clicks than necessary.
+      </span>
+
+    </div>
+
+  </section>
+
+  <section class="player-metric-interpretation">
+
+    <p class="player-interpretation-title">
+      What makes a good route?
+    </p>
+
+    <p class="player-interpretation-intro">
+      The fewer excess clicks, the more efficient
+      the navigation.
+    </p>
+
+    <div class="player-metric-case">
+
+      <span class="player-metric-badge player-metric-optimal">
+        EC = 0
+      </span>
+
+      <div class="player-metric-case-text">
+        <strong>Optimal navigation</strong>
+        <span>
+          The player follows a shortest possible path.
+        </span>
+      </div>
+
+    </div>
+
+    <div class="player-metric-case">
+
+      <span class="player-metric-badge player-metric-excess">
+        EC &gt; 0
+      </span>
+
+      <div class="player-metric-case-text">
+        <strong>Room for improvement</strong>
+        <span>
+          The player takes more clicks than necessary
+          to reach the target.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="dose player-next-question">
+
+    <span class="dose-label">The next question</span>
+
+    <strong>
+      If practice makes players better navigators,
+      shouldn't excess clicks decrease with experience?
+    </strong>
+
+    <span>
+      Let's see what the data reveals.
+    </span>
+
+  </div>
+
 </div>

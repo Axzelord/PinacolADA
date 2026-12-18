@@ -1,14 +1,72 @@
 <div class="page-content" id="training">
   <div class="ingredient-icon" aria-hidden="true">🥃</div>
+
   <p class="eyebrow">Part 1 · Player experience</p>
-  <h2>Does practice make routes shorter?</h2>
-  <p>We start with the player: does clicking efficiency improve over repeated games?</p>
-  <dl class="recipe-meta">
-    <dt>Measure</dt>
-    <dd>Excess clicks = clicks taken minus the shortest possible route.</dd>
-    <dt>First check</dt>
-    <dd>Compare all recorded identifiers across their first 30 chronological games.</dd>
-    <dt>Keep in mind</dt>
-    <dd>Only completed games have an observed excess-click count.</dd>
+
+  <h2>Does practice make perfect?</h2>
+
+  <p>
+    Every great cocktail starts with a base.
+    For our Wikispeedia recipe, let's begin with
+    the most intuitive ingredient: experience.
+  </p>
+
+  <section class="player-guess" data-guess="player-experience">
+
+    <p class="guess-question">
+      What do you think improves with practice?
+    </p>
+
+    <div class="guess-options">
+      <button type="button" data-player-option="both">
+        Both
+      </button>
+
+      <button type="button" data-player-option="completion">
+        Only completion
+      </button>
+
+      <button type="button" data-player-option="efficiency">
+        Only navigation efficiency
+      </button>
+
+      <button type="button" data-player-option="neither">
+        Neither
+      </button>
+    </div>
+
+    <div class="dose guess-result"
+         data-player-result
+         role="status"
+         aria-live="polite"
+         hidden>
+      <span class="dose-label">Prediction recorded!</span>
+      <span data-player-feedback></span>
+      Let's put your intuition to the test.
+    </div>
+
+  </section>
+
+  <dl class="recipe-meta"
+      data-player-reveal
+      hidden>
+
+    <dt>Completion</dt>
+    <dd>
+      Does practice help players reach their target more often?
+    </dd>
+
+    <dt>Navigation efficiency</dt>
+    <dd>
+      Does practice help players reach their target
+      with fewer unnecessary clicks?
+    </dd>
+
+    <dt>Our approach</dt>
+    <dd>
+      We follow player identifiers across their
+      first 30 recorded games.
+    </dd>
+
   </dl>
 </div>

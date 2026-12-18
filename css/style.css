@@ -1538,6 +1538,1433 @@ code {
     justify-self: stretch;
   }
 }
+
+/* Player experience — prediction quiz */
+
+[data-guess="player-experience"] .guess-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  counter-reset: player-option;
+}
+
+[data-guess="player-experience"] .guess-options button {
+  counter-increment: player-option;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 10px;
+
+  background: rgba(255, 250, 235, 0.35);
+  border: 1px solid #bba16a;
+  border-radius: 5px;
+
+  color: #234744;
+  font-family: Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: normal;
+  line-height: 1.2;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+[data-guess="player-experience"] .guess-options button::before {
+  content: counter(player-option, upper-alpha);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+
+  background: #e3d6b4;
+  color: #8b713d;
+  font-size: 0.65rem;
+}
+
+[data-guess="player-experience"] .guess-options button:hover,
+[data-guess="player-experience"] .guess-options button:focus-visible {
+  background: rgba(57, 124, 121, 0.12);
+  border-color: #397c79;
+}
+
+/* Player experience — interactive reveal */
+
+.player-guess [hidden],
+#training [data-player-reveal][hidden] {
+  display: none;
+}
+
+.player-guess [data-player-result]:not([hidden]),
+#training [data-player-reveal]:not([hidden]) {
+  animation: player-fade-in 0.5s ease-out;
+}
+
+@keyframes player-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Player experience — completion page reveal */
+
+[data-page-id="player-completion"][hidden] {
+  display: none;
+}
+
+[data-page-id="player-completion"]:not([hidden]) {
+  animation: player-fade-in 0.5s ease-out;
+}
+
+/* Player experience — cohort selector */
+
+.player-cohort-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2px;
+  margin: 0 0 6px;
+
+  border: 1px solid #bba16a;
+  border-radius: 6px;
+  background: rgba(255, 250, 235, 0.25);
+}
+
+.player-cohort-options button {
+  padding: 3px 8px;
+
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+
+  color: #234744;
+  font-family: Georgia, serif;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  text-align: center;
+
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.player-cohort-options button:hover {
+  background: rgba(57, 124, 121, 0.12);
+}
+
+.player-cohort-options button[aria-pressed="true"] {
+  background: #234744;
+  color: #f5ebd5;
+}
+
+/* ==================================================
+   Player experience — Navigation efficiency
+   ================================================== */
+
+#cohort {
+  --player-body-size: 0.70rem;
+  --player-section-size: 0.60rem;
+  --player-caption-size: 0.55rem;
+
+  --player-green: #397c79;
+  --player-dark-green: #234744;
+  --player-coral: #c47b66;
+  --player-gold: #c49a48;
+  --player-divider: #c5b48b;
+}
+
+/* Page heading */
+
+#cohort .ingredient-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+}
+
+#cohort .eyebrow {
+  font-size: 0.48rem;
+  margin-bottom: 3px;
+}
+
+#cohort h2,
+#player-efficiency h2,
+#player-individual h2,
+#player-slopes h2,
+#player-difficulty h2,
+#player-conclusion h2,
+#player-takeaways h2 {
+  font-size: 1.10rem;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+#cohort .player-efficiency-intro {
+  font-size: var(--player-body-size);
+  line-height: 1.3;
+  margin: 0 0 5px;
+}
+
+/* Mathematical definition */
+
+#cohort .player-metric-formula {
+  text-align: center;
+  color: var(--player-dark-green);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.2;
+  margin: 5px 0;
+}
+
+#cohort .player-metric-definition {
+  text-align: center;
+  font-size: var(--player-caption-size);
+  line-height: 1.2;
+  color: #746b58;
+  margin: 0 0 8px;
+}
+
+/* Interactive route simulator */
+
+#cohort .player-route-demo {
+  border-top: 1px solid var(--player-divider);
+  padding-top: 6px;
+  margin-top: 4px;
+}
+
+#cohort .player-demo-title,
+#cohort .player-interpretation-title {
+  font-family: monospace;
+  font-size: var(--player-section-size);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  margin: 0 0 5px;
+}
+
+#cohort .player-demo-title {
+  color: #b96356;
+}
+
+#cohort .player-demo-description {
+  font-size: var(--player-body-size);
+  line-height: 1.25;
+  margin: 0 0 5px;
+}
+
+/* Slider header */
+
+#cohort .player-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--player-body-size);
+  margin-bottom: 3px;
+}
+
+#player-click-count {
+  color: var(--player-dark-green);
+  font-size: 0.95rem;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+/* Custom slider */
+
+#player-click-slider {
+  --player-slider-progress: 28.57%;
+
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+
+  width: 100%;
+  height: 4px;
+  margin: 4px 0 8px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to right,
+    var(--player-green) 0%,
+    var(--player-green) var(--player-slider-progress),
+    #d5c6a3 var(--player-slider-progress),
+    #d5c6a3 100%
+  );
+
+  cursor: pointer;
+}
+
+#player-click-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 13px;
+  height: 13px;
+  border: 2px solid #c49a48;
+  border-radius: 50%;
+
+  background: #234744;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+#player-click-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #c49a48;
+  border-radius: 50%;
+  background: #234744;
+}
+
+#player-click-slider:focus-visible {
+  outline: 2px solid var(--player-gold);
+  outline-offset: 5px;
+}
+
+/* Route visualization */
+
+#cohort .player-route-labels {
+  display: flex;
+  justify-content: space-between;
+
+  width: 85%;
+  margin: 0 auto;
+
+  color: var(--player-dark-green);
+  font-family: monospace;
+  font-size: var(--player-caption-size);
+}
+
+#cohort .player-route-visual {
+  width: 85%;
+  margin: 0 auto;
+  aspect-ratio: 320 / 24;
+}
+
+#cohort .player-route-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Route legend */
+
+#cohort .player-route-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+
+  font-size: var(--player-caption-size);
+  margin: 2px 0 5px;
+}
+
+#cohort .player-route-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#cohort .player-route-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+#cohort .player-legend-minimum::before {
+  background: var(--player-green);
+}
+
+#cohort .player-legend-excess::before {
+  background: var(--player-coral);
+}
+
+/* Dynamic result */
+
+#cohort .player-route-result {
+  padding: 4px 8px;
+  margin: 3px 0 0;
+  border-left-width: 3px;
+  gap: 2px;
+}
+
+#cohort .player-route-result .dose-label,
+#cohort .player-next-question .dose-label {
+  font-size: 0.48rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+#player-excess-formula {
+  color: var(--player-dark-green);
+  font-size: 0.90rem;
+  font-weight: bold;
+  line-height: 1.15;
+  margin: 2px 0;
+}
+
+#player-excess-feedback {
+  display: block;
+  font-size: var(--player-body-size);
+  line-height: 1.2;
+}
+
+/* Metric interpretation */
+
+#cohort .player-metric-interpretation {
+  border-top: 1px solid var(--player-divider);
+  margin-top: 10px;
+  padding-top: 7px;
+}
+
+#cohort .player-interpretation-title {
+  color: var(--player-green);
+}
+
+#cohort .player-interpretation-intro {
+  font-size: var(--player-body-size);
+  line-height: 1.3;
+  margin: 0 0 7px;
+}
+
+/* Optimal and non-optimal navigation */
+
+#cohort .player-metric-case {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+#cohort .player-metric-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 55px;
+  padding: 5px 3px;
+
+  border-radius: 4px;
+  color: #fffaf0;
+
+  font-family: Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: bold;
+}
+
+#cohort .player-metric-optimal {
+  background: var(--player-green);
+}
+
+#cohort .player-metric-excess {
+  background: var(--player-coral);
+}
+
+#cohort .player-metric-case-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  font-size: var(--player-body-size);
+  line-height: 1.25;
+}
+
+#cohort .player-metric-case-text strong {
+  color: var(--player-dark-green);
+}
+
+/* Transition to the next page */
+
+#cohort .player-next-question {
+  padding: 6px 9px;
+  margin: 8px 0 0;
+  border-left-width: 3px;
+
+  font-size: var(--player-body-size);
+  line-height: 1.3;
+}
+
+#cohort .player-next-question strong {
+  display: block;
+  color: var(--player-dark-green);
+  margin: 3px 0;
+}
+
+#cohort .player-next-question > span:last-child {
+  display: block;
+  font-size: var(--player-body-size);
+}
+
+/* ==================================================
+   Player experience — Navigation efficiency results
+   ================================================== */
+
+#player-efficiency .eyebrow,
+#player-individual .eyebrow,
+#player-slopes .eyebrow,
+#player-difficulty .eyebrow,
+#player-conclusion .eyebrow,
+#player-takeaways .eyebrow,
+#player-transition .eyebrow {
+  font-size: 0.48rem;
+}
+
+#player-efficiency p,
+#player-individual p,
+#player-slopes p,
+#player-difficulty p {
+  font-size: 0.70rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+#player-efficiency .player-cohort-options button {
+  font-size: 0.65rem;
+  padding: 4px 8px;
+}
+
+#player-efficiency .chart-box {
+  width: 100%;
+  margin: 8px 0;
+  padding: 0;
+}
+
+#player-efficiency .chart-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+#player-efficiency figcaption,
+#player-individual figcaption,
+#player-slope-results figcaption,
+#player-conclusion figcaption {
+  font-size: 0.55rem;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+
+#player-efficiency .dose {
+  font-size: 0.70rem;
+  line-height: 1.3;
+  padding: 6px 9px;
+  margin: 8px 0;
+}
+
+#player-efficiency .dose-label {
+  font-size: 0.55rem;
+}
+
+#player-efficiency .player-individual-transition {
+  border-top: 1px solid #c5b48b;
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+#player-efficiency .player-transition-title {
+  font-family: monospace;
+  font-size: 0.60rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #397c79;
+  margin-bottom: 5px;
+}
+
+/* ==================================================
+   Player experience — Individual learning trajectories
+   ================================================== */
+
+/* REC formula */
+
+#player-individual .player-metric-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1rem;
+  color: #234744;
+  margin: 6px 0 10px;
+}
+
+#player-individual .player-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+#player-individual .player-fraction > span:first-child {
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid #234744;
+  padding: 0 5px 3px;
+}
+
+#player-individual .player-fraction > span:last-child {
+  padding-top: 3px;
+}
+
+/* REC comparison */
+
+#player-individual .player-rec-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+#player-individual .player-rec-case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  border: 1px solid #c5b48b;
+  border-radius: 5px;
+  background: rgba(255, 250, 235, 0.25);
+  font-size: 0.70rem;
+}
+
+#player-individual .player-rec-value {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+#player-individual .player-rec-case:first-child
+.player-rec-value {
+  color: #b16d59;
+}
+
+#player-individual .player-rec-case:last-child
+.player-rec-value {
+  color: #397c79;
+}
+
+#player-individual .player-rec-explanation {
+  font-size: 0.60rem;
+  font-style: italic;
+  text-align: center;
+  margin: 5px 0 8px;
+}
+
+/* Heatmap */
+
+#player-individual .chart-box {
+  width: 100%;
+  margin: 6px 0;
+  padding: 0;
+}
+
+#player-individual .chart-box img {
+  display: block;
+  width: 82%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Transition to individual slopes */
+
+#player-individual .player-heatmap-finding {
+  border-top: 1px solid #c5b48b;
+  padding-top: 8px;
+  margin-top: 8px;
+  font-size: 0.70rem;
+  line-height: 1.3;
+}
+
+#player-individual .player-heatmap-finding strong {
+  color: #234744;
+}
+
+/* ==================================================
+   Player experience — Individual learning slopes
+   ================================================== */
+
+/* Slope comparison */
+
+#player-slopes .player-slope-comparison {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+#player-slopes .player-slope-case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid #c5b48b;
+  border-radius: 5px;
+  background: rgba(255, 250, 235, 0.25);
+}
+
+#player-slopes .player-slope-case svg {
+  display: block;
+  width: 65%;
+  max-width: 240px;
+  height: auto;
+}
+
+#player-slopes .player-slope-case strong {
+  font-size: 0.70rem;
+}
+
+#player-slopes .player-slope-case span {
+  font-size: 0.60rem;
+}
+
+#player-slopes .player-slope-case:first-child strong {
+  color: #397c79;
+}
+
+#player-slopes .player-slope-case:last-child strong {
+  color: #b16d59;
+}
+
+/* Prediction section */
+
+#player-slopes .player-slope-guess {
+  border-top: 1px solid #c5b48b;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+#player-slopes .player-section-title {
+  font-family: monospace;
+  font-size: 0.60rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #c47b66;
+}
+
+#player-slopes .player-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.70rem;
+  margin: 10px 0 5px;
+}
+
+#player-slope-prediction {
+  font-size: 0.90rem;
+  font-weight: bold;
+  color: #234744;
+}
+
+/* Prediction slider */
+
+#player-slope-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 8px 0 14px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    #397c79 0%,
+    #397c79 var(--player-slider-progress, 50%),
+    #d6c9a5 var(--player-slider-progress, 50%),
+    #d6c9a5 100%
+  );
+  cursor: pointer;
+}
+
+#player-slope-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #c49a48;
+  border-radius: 50%;
+  background: #234744;
+  cursor: pointer;
+}
+
+#player-slope-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #c49a48;
+  border-radius: 50%;
+  background: #234744;
+  cursor: pointer;
+}
+
+/* Reveal button */
+
+#player-slope-reveal {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #bba16a;
+  border-radius: 5px;
+  background: #234744;
+  color: #f5ebd5;
+  font-family: Georgia, serif;
+  font-size: 0.70rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#player-slope-reveal:hover {
+  background: #397c79;
+  border-color: #c49a48;
+}
+
+#player-slope-reveal:focus-visible {
+  outline: 2px solid #c49a48;
+  outline-offset: 3px;
+}
+
+#player-slopes [hidden] {
+  display: none;
+}
+
+/* ==================================================
+   Player experience — Individual learning results
+   ================================================== */
+
+#player-slope-results {
+  margin-top: 8px;
+}
+
+/* Prediction vs observed result */
+
+#player-slopes .player-prediction-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid #c5b48b;
+  padding-top: 8px;
+  margin-bottom: 4px;
+}
+
+#player-slopes .player-prediction-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+#player-slopes .player-prediction-stat span {
+  font-family: monospace;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  color: #8b7955;
+}
+
+#player-slopes .player-prediction-stat strong {
+  font-size: 1.10rem;
+  line-height: 1.1;
+  color: #234744;
+}
+
+#player-slopes .player-prediction-stat .player-observed-value {
+  color: #397c79;
+}
+
+#player-slopes #player-prediction-feedback {
+  font-size: 0.60rem;
+  font-style: italic;
+  text-align: center;
+  margin: 5px 0 5px;
+}
+
+/* Distribution bar */
+
+#player-slopes .player-slope-distribution {
+  margin: 8px 0 5px;
+}
+
+#player-slopes .player-slope-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#player-slopes .player-slope-bar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #fff8e6;
+}
+
+#player-slopes .player-slope-negative {
+  width: 46.1%;
+  background: #397c79;
+}
+
+#player-slopes .player-slope-positive {
+  width: 53.9%;
+  background: #c47b66;
+}
+
+#player-slopes .player-slope-labels {
+  display: grid;
+  grid-template-columns: 46.1% 53.9%;
+  margin-top: 5px;
+}
+
+#player-slopes .player-slope-labels > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#player-slopes .player-slope-labels strong {
+  font-size: 0.65rem;
+}
+
+#player-slopes .player-slope-labels span {
+  font-size: 0.55rem;
+}
+
+#player-slopes .player-negative-label strong {
+  color: #397c79;
+}
+
+#player-slopes .player-positive-label {
+  text-align: right;
+}
+
+#player-slopes .player-positive-label strong {
+  color: #b16d59;
+}
+
+/* Individual learning slopes histogram */
+
+#player-slope-results .chart-box {
+  width: 100%;
+  padding: 0;
+  margin: 8px 0;
+}
+
+#player-slope-results .chart-box img {
+  display: block;
+  width: 95%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Scientific interpretation */
+
+#player-slopes .player-slope-interpretation {
+  border-top: 1px solid #c5b48b;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+#player-slopes .player-slope-interpretation
+.player-section-title {
+  color: #397c79;
+  font-size: 0.60rem;
+  margin-bottom: 6px;
+}
+
+#player-slopes .player-slope-interpretation p {
+  font-size: 0.70rem;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+
+#player-slopes .player-slope-interpretation
+.player-slope-note {
+  font-size: 0.55rem;
+  font-style: italic;
+  color: #8b7955;
+}
+
+/* Transition to game difficulty */
+
+#player-slopes .player-slope-transition {
+  border-top: 1px solid #c5b48b;
+  padding-top: 8px;
+  margin-top: 8px;
+  font-size: 0.70rem;
+  line-height: 1.3;
+  font-weight: bold;
+  color: #234744;
+}
+
+/* ==================================================
+   Player experience — Game difficulty
+   ================================================== */
+
+#player-difficulty .player-section-title {
+  font-family: monospace;
+  font-size: 0.60rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #397c79;
+  margin: 10px 0 7px;
+}
+
+/* Difficulty levels */
+
+#player-difficulty .player-difficulty-levels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+#player-difficulty .player-difficulty-case {
+  border: 1px solid #c5b48b;
+  border-radius: 6px;
+  padding: 7px 12px;
+  background: rgba(255, 250, 235, 0.20);
+}
+
+#player-difficulty .player-difficulty-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.70rem;
+}
+
+#player-difficulty .player-difficulty-header strong {
+  font-size: 0.80rem;
+}
+
+#player-difficulty .player-difficulty-easy strong {
+  color: #397c79;
+}
+
+#player-difficulty .player-difficulty-medium strong {
+  color: #98712e;
+}
+
+#player-difficulty .player-difficulty-hard strong {
+  color: #b16d59;
+}
+
+#player-difficulty .player-difficulty-case svg {
+  display: block;
+  width: 80%;
+  height: auto;
+  max-height: 30px;
+  margin: 5px auto 0;
+}
+
+#player-difficulty .player-difficulty-note {
+  font-size: 0.55rem;
+  font-style: italic;
+  color: #8b7955;
+  margin: 7px 0 10px;
+}
+
+/* Prediction quiz */
+
+#player-difficulty .player-difficulty-guess {
+  border-top: 1px solid #c5b48b;
+  padding-top: 5px;
+  margin-top: 10px;
+}
+
+#player-difficulty .player-difficulty-guess
+.player-section-title {
+  color: #c47b66;
+}
+
+#player-difficulty .player-difficulty-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  counter-reset: difficulty-option;
+}
+
+#player-difficulty .player-difficulty-options button {
+  counter-increment: difficulty-option;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #bba16a;
+  border-radius: 5px;
+  background: rgba(255, 250, 235, 0.35);
+  color: #234744;
+  font-family: Georgia, serif;
+  font-size: 0.70rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#player-difficulty .player-difficulty-options button::before {
+  content: counter(difficulty-option, upper-alpha);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e3d6b4;
+  color: #8b713d;
+  font-size: 0.65rem;
+}
+
+#player-difficulty .player-difficulty-options button:hover,
+#player-difficulty .player-difficulty-options button:focus-visible {
+  background: rgba(57, 124, 121, 0.12);
+  border-color: #397c79;
+}
+
+/* Prediction feedback */
+
+#player-difficulty .player-difficulty-feedback {
+  padding: 7px 10px;
+  font-size: 0.70rem;
+  line-height: 1.3;
+}
+
+#player-difficulty [hidden] {
+  display: none;
+}
+
+/* ==================================================
+   Player experience — Difficulty results
+   ================================================== */
+
+#player-conclusion p {
+  font-size: 0.70rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+/* Difficulty chart */
+
+#player-conclusion .evidence-figure {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 8px 0;
+  padding: 0;
+}
+
+#player-conclusion #player-difficulty-chart {
+  display: block;
+  width: 85%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Interpretation */
+
+#player-conclusion .player-difficulty-interpretation {
+  border-top: 1px solid #c5b48b;
+  padding-top: 7px;
+  margin-top: 8px;
+}
+
+#player-conclusion .player-section-title {
+  font-family: monospace;
+  font-size: 0.60rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #397c79;
+  margin: 0 0 7px;
+}
+
+#player-conclusion .player-difficulty-insight {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.70rem;
+  line-height: 1.3;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+  border-left: 3px solid;
+  border-radius: 3px;
+}
+
+#player-conclusion .player-insight-easy {
+  border-color: #65ad91;
+  background: rgba(101, 173, 145, 0.08);
+}
+
+#player-conclusion .player-insight-easy strong {
+  color: #397c79;
+}
+
+#player-conclusion .player-insight-medium {
+  border-color: #e1bc6c;
+  background: rgba(225, 188, 108, 0.08);
+}
+
+#player-conclusion .player-insight-medium strong {
+  color: #98712e;
+}
+
+#player-conclusion .player-insight-hard {
+  border-color: #ce7b75;
+  background: rgba(206, 123, 117, 0.08);
+}
+
+#player-conclusion .player-insight-hard strong {
+  color: #b16d59;
+}
+
+/* Final finding */
+
+#player-conclusion .player-difficulty-finding {
+  font-size: 0.70rem;
+  line-height: 1.3;
+  padding: 6px 9px;
+  margin-top: 8px;
+}
+
+#player-conclusion .dose-label {
+  font-size: 0.55rem;
+}
+
+/* ==================================================
+   Player experience — Key takeaways
+   ================================================== */
+
+#player-takeaways .ingredient-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 0.85rem;
+}
+
+#player-takeaways p {
+  font-size: 0.70rem;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+/* Four main takeaways */
+
+#player-takeaways .player-takeaway-list {
+  margin: 12px 0;
+}
+
+#player-takeaways .player-takeaway-item {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #c5b48b;
+}
+
+#player-takeaways .player-takeaway-number {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: bold;
+  color: #397c79;
+  text-align: center;
+}
+
+#player-takeaways .player-takeaway-text strong {
+  display: block;
+  font-size: 0.80rem;
+  color: #234744;
+  margin-bottom: 4px;
+}
+
+#player-takeaways .player-takeaway-text p {
+  font-size: 0.70rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Final conclusion */
+
+#player-takeaways .player-takeaway-final {
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 0.70rem;
+  line-height: 1.35;
+}
+
+#player-takeaways .player-takeaway-final .dose-label {
+  font-size: 0.55rem;
+  margin-bottom: 6px;
+}
+
+#player-takeaways .player-takeaway-final strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #234744;
+  margin-bottom: 6px;
+}
+
+#player-takeaways .player-takeaway-final p {
+  margin: 0;
+}
+
+/* Methodological note */
+
+#player-takeaways .player-takeaway-note {
+  font-size: 0.55rem;
+  font-style: italic;
+  color: #8c7d5c;
+  line-height: 1.3;
+  margin-top: 10px;
+}
+
+/* ==================================================
+   Player experience — Transition to article categories
+   ================================================== */
+
+#player-transition h2 {
+  font-size: 1.30rem;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+#player-transition .player-transition-intro {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+/* Ingredient illustrations */
+
+#player-transition .player-ingredient-journey {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+#player-transition .player-ingredient-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+#player-transition .player-ingredient-step svg {
+  display: block;
+  width: 55%;
+  max-width: 85px;
+  height: auto;
+  margin-bottom: 5px;
+}
+
+#player-transition .player-ingredient-step strong {
+  font-size: 0.85rem;
+  color: #234744;
+}
+
+#player-transition .player-ingredient-step span {
+  font-size: 0.60rem;
+  color: #8b7958;
+}
+
+#player-transition .player-ingredient-arrow {
+  font-size: 1.65rem;
+  color: #c49a48;
+}
+
+/* Central message */
+
+#player-transition .player-transition-message {
+  text-align: center;
+  padding: 16px 4px;
+  margin: 14px 0;
+  border-top: 1px solid #c5b48b;
+  border-bottom: 1px solid #c5b48b;
+}
+
+#player-transition .player-transition-message p {
+  font-size: 0.95rem;
+  color: #234744;
+  margin: 0 0 4px;
+}
+
+#player-transition .player-transition-message strong {
+  display: block;
+  font-size: 1.30rem;
+  color: #397c79;
+  line-height: 1.2;
+}
+
+/* Transition questions */
+
+#player-transition .player-transition-questions p {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+/* Next ingredient */
+
+#player-transition .player-next-ingredient {
+  text-align: center;
+  margin-top: 16px;
+  padding: 12px 8px;
+  border: 1px solid #c5b48b;
+  border-radius: 6px;
+  background: rgba(255, 250, 235, 0.25);
+}
+
+#player-transition .player-next-ingredient-label {
+  font-family: monospace;
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #397c79;
+}
+
+#player-transition .player-next-ingredient-icon {
+  font-size: 1.8rem;
+  margin: 6px 0;
+}
+
+#player-transition .player-next-ingredient h3 {
+  font-size: 1rem;
+  color: #234744;
+  margin: 0 0 5px;
+}
+
+#player-transition .player-next-ingredient p {
+  font-size: 0.65rem;
+  font-style: italic;
+  color: #8b7958;
+  margin: 0;
+}
 /* ---------- Part 5: title of the time coach ---------- */
 .time-calc__title {
   margin: 0 0 0.4em !important;
@@ -1582,6 +3009,20 @@ code {
   border-radius: 12px;
   pointer-events: auto;
 }
+.game-link {
+  align-self: flex-start;
+  margin-top: 0.7em;
+  padding: 0.4em 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: #fff;
+  text-decoration: none;
+  background: var(--palm-deep);
+  border-radius: 999px;
+  pointer-events: auto;
+}
+.game-link:hover,
+.game-link:focus-visible { background: var(--cherry); }
 
 /* ---------- Back cover: after the last page, the book closes on its back ---------- */
 /* the turned leaves sit left of the spine: slide them back to the centre and tilt the other way */

@@ -509,10 +509,10 @@
     // which chapter gives which ingredient (the key becomes the CSS variable --lvl-<key>).
     const GLASS_CHAPTERS = [
       { id: 'training',      key: 'rum',       step: 'White rum',  topic: 'Practice' },
-      { id: 'timing',        key: 'cherry',    step: 'Cherry',     topic: 'Time' },
       { id: 'caution',       key: 'ice',       step: 'Ice',        topic: 'Categories' },
       { id: 'hubs',          key: 'pineapple', step: 'Pineapple',  topic: 'Hubs' },
       { id: 'path-profiles', key: 'coconut',   step: 'Coconut',    topic: 'Paths' },
+      { id: 'timing',        key: 'cherry',    step: 'Cherry',     topic: 'Time' },
       { id: 'recipe',        key: 'final',     step: 'Cheers!',    topic: 'The recipe' }
     ];
     const glass = document.getElementById('glass');

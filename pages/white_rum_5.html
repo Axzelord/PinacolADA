@@ -1,58 +1,13 @@
 <div class="page-content" id="player-individual">
-
   <p class="eyebrow">1.3 · Individual learning trajectories</p>
-
   <h2>Every player has a different story</h2>
-
-  <p>
-    To compare games with different shortest path lengths,
-    we normalize excess clicks using Relative Excess Clicks (REC).
-  </p>
-
-  <div class="player-metric-formula">
-    <i>REC</i> =
-    <span class="player-fraction">
-      <span><i>EC</i></span>
-      <span><i>d</i><sub>shortest</sub></span>
-    </span>
-  </div>
-
-  <div class="player-rec-comparison">
-
-    <div class="player-rec-case">
-      <strong>4 clicks instead of 2</strong>
-      <span class="player-rec-value">REC = 1</span>
-    </div>
-
-    <div class="player-rec-case">
-      <strong>6 clicks instead of 4</strong>
-      <span class="player-rec-value">REC = 0.5</span>
-    </div>
-
-  </div>
-
-  <p class="player-rec-explanation">
-    Same excess clicks, but different relative efficiency.
-  </p>
-
-  <figure class="chart-box evidence-figure">
-
-    <img id="player-rec-heatmap"
-         src="data/players/figure_1.7.png"
-         alt="Relative excess clicks across 30 attempts for 178 frequent identifiers.">
-
-    <figcaption>
-      178 identifiers × 30 attempts.
-      Green indicates lower REC, red higher REC,
-      and grey missing values.
-    </figcaption>
-
-  </figure>
-
-  <p class="player-heatmap-finding">
-    Individual trajectories vary widely, with no obvious
-    systematic improvement over time.
-    <strong>Can we quantify these trends?</strong>
-  </p>
-
+  <p>An average can hide very different learning trajectories. To compare games with different shortest path lengths, we normalize excess clicks using Relative Excess Clicks (REC).</p>
+  <div class="player-metric-formula player-formula-box">REC = <span class="player-fraction"><span>EC</span><span>d<sub>shortest</sub></span></span></div>
+  <dl class="recipe-meta">
+    <dt>4 clicks instead of 2</dt>
+    <dd>REC = 2 / 2 = 1</dd>
+    <dt>6 clicks instead of 4</dt>
+    <dd>REC = 2 / 4 = 0.5</dd>
+  </dl>
+  <div class="dose"><span class="dose-label">Same excess clicks</span>Both players make 2 excess clicks, but the second is relatively more efficient.</div>
 </div>

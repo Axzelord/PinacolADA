@@ -1,0 +1,24 @@
+<div class="page-content" id="player-slopes-intro">
+  <p class="eyebrow">1.3 · Individual learning trajectories</p>
+  <h2>Who actually improves?</h2>
+  <p>For each frequent player, we fit a linear regression of REC against game number. Its slope tells whether the player gets better or worse with practice.</p>
+  <div class="player-slope-comparison">
+    <div class="player-slope-case">
+      <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M6 4 V54 H76" fill="none" stroke="#c5b48b"/><path d="M12 12 L70 46" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/></svg>
+      <strong>Negative slope</strong><span>Improving efficiency</span>
+    </div>
+    <div class="player-slope-case">
+      <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M6 4 V54 H76" fill="none" stroke="#c5b48b"/><path d="M12 46 L70 12" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/></svg>
+      <strong>Positive slope</strong><span>Declining efficiency</span>
+    </div>
+  </div>
+  <section class="player-slope-quiz">
+    <p class="guess-question">What share of players do you think have a negative slope?</p>
+    <div class="guess-options">
+      <button type="button" data-slope-option="low">Less than 25%</button>
+      <button type="button" data-slope-option="half">About half</button>
+      <button type="button" data-slope-option="high">More than 75%</button>
+    </div>
+    <div class="dose player-slope-answer" role="status" hidden><span class="dose-label">Answer</span><span data-slope-feedback></span> Only 46.1% of players (82 out of 178) improve.</div>
+  </section>
+</div>

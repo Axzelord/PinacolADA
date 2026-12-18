@@ -1,8 +1,42 @@
-<div class="page-content">
-  <p class="eyebrow">1.1 · All player identifiers</p>
+<div class="page-content" id="player-completion" hidden>
+
+  <p class="eyebrow">1.1 · Game completion</p>
+
+  <h2>Practice seems to help...</h2>
+
+  <div class="player-cohort-options">
+    <button type="button"
+            data-player-cohort="all"
+            aria-pressed="true">
+      All players
+    </button>
+
+    <button type="button"
+            data-player-cohort="fixed"
+            aria-pressed="false">
+      Fixed cohort
+    </button>
+  </div>
+
   <figure class="chart-box evidence-figure">
-    <img src="data/clicking-experience-all.png" alt="Across all identifiers, mean excess clicks fluctuate over the first 30 games with no steady decline; the median is usually two.">
-    <figcaption>Mean and median excess clicks by game number; fewer observations contribute at later games.</figcaption>
+    <img id="player-completion-chart"
+         src="data/players/figure_1.4.png"
+         alt="Completion rates across successive games for all player identifiers.">
+
+    <figcaption id="player-completion-caption">
+      Completion rates across the first 30 recorded games.
+      Fewer identifiers contribute to later attempts.
+    </figcaption>
   </figure>
-  <div class="dose"><span class="dose-label">Finding</span>No clear population-wide improvement; later averages are less precise.</div>
+
+  <div class="dose">
+    <span class="dose-label">Finding</span>
+
+    <span id="player-completion-finding">
+      Completion increases from 57.7% to 69.3% over
+      the first five attempts. But could this improvement
+      reflect who keeps playing rather than practice itself?
+    </span>
+  </div>
+
 </div>

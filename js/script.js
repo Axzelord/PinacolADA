@@ -15,6 +15,10 @@
     'white_rum_4.html',
     'white_rum_5.html',
     'white_rum_6.html',
+    'white_rum_7.html',
+    'white_rum_8.html',
+    'white_rum_9.html',
+    'white_rum_10.html',
     'ice_1.html',
     'ice_2.html',
     'cherry_1.html',
@@ -488,4 +492,345 @@
   }
 
   initialize();
+})();
+
+// ==========================================================
+// Player experience — interactive chapter
+// ==========================================================
+
+(function () {
+  "use strict";
+
+  // ---------- Prediction quiz ----------
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-player-option]");
+    if (!button) return;
+
+    const quiz = button.closest(".player-guess");
+    if (!quiz) return;
+
+    const page = quiz.closest(".page-content");
+    const result = quiz.querySelector("[data-player-result]");
+    const feedback = quiz.querySelector("[data-player-feedback]");
+
+    // Record the selected prediction.
+    feedback.textContent =
+      `Your prediction: ${button.textContent.trim()}.`;
+
+    // Hide the question and answer options.
+    quiz.querySelector(".guess-question").hidden = true;
+    quiz.querySelector(".guess-options").hidden = true;
+
+    // Display the prediction feedback.
+    result.hidden = false;
+
+    // Reveal the analysis on the left page.
+    page.querySelectorAll("[data-player-reveal]").forEach((element) => {
+      element.hidden = false;
+    });
+
+    // Reveal the completion analysis on the right page.
+    const completionPage = document.querySelector(
+      '[data-page-id="player-completion"]'
+    );
+
+    if (completionPage) {
+      completionPage.hidden = false;
+    }
+  });
+
+
+  // ---------- Cohort selectors ----------
+
+  const playerCohortContent = {
+    "player-completion": {
+      all: {
+        src: "data/players/figure_1.4.png",
+        alt: "Completion rates for all player identifiers.",
+        caption:
+          "Completion rates across the first 30 recorded games. " +
+          "Fewer identifiers contribute to later attempts.",
+        finding:
+          "Completion increases from 57.7% to 69.3% over " +
+          "the first five attempts. But could this improvement " +
+          "reflect who keeps playing rather than practice itself?"
+      },
+
+      fixed: {
+        src: "data/players/figure_1.5.png",
+        alt: "Completion rates for the fixed cohort of 178 identifiers.",
+        caption:
+          "The same 178 identifiers are followed across all 30 attempts, " +
+          "keeping the cohort composition constant.",
+        finding:
+          "Even within the fixed cohort, completion rises from " +
+          "65.2% to 74.7% between the first two attempts. " +
+          "However, no sustained improvement emerges afterwards."
+      }
+    },
+
+    "player-efficiency": {
+      all: {
+        src: "data/players/figure_1.1.png",
+        alt: "Mean and median excess clicks for all player identifiers.",
+        caption:
+          "Mean and median excess clicks across the first " +
+          "30 recorded attempts, considering completed games only. " +
+          "Fewer identifiers contribute to later attempts.",
+        finding:
+          "Mean excess clicks fluctuate around 3, " +
+          "while the median remains close to 2. " +
+          "There is no sustained decrease with experience."
+      },
+
+      fixed: {
+        src: "data/players/figure_1.2.png",
+        alt: "Mean and median excess clicks for the fixed cohort.",
+        caption:
+          "The same 178 frequent identifiers are followed across " +
+          "their first 30 recorded attempts. " +
+          "Excess clicks are measured only for completed games.",
+        finding:
+          "Even within the fixed cohort, mean excess clicks fluctuate " +
+          "and the median remains close to 2. " +
+          "There is no clear sustained decrease with experience."
+      }
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-player-cohort]");
+    if (!button) return;
+
+    const page = button.closest(".page-content");
+    if (!page) return;
+
+    const pageKey = page.dataset.pageId || page.id;
+    const cohort = button.dataset.playerCohort;
+
+    const selection = playerCohortContent[pageKey]?.[cohort];
+    if (!selection) return;
+
+    const chart = page.querySelector(`#${pageKey}-chart`);
+    const caption = page.querySelector(`#${pageKey}-caption`);
+    const finding = page.querySelector(`#${pageKey}-finding`);
+
+    if (!chart || !caption || !finding) return;
+
+    // Update the selected cohort.
+    page.querySelectorAll("[data-player-cohort]").forEach((option) => {
+      option.setAttribute("aria-pressed", String(option === button));
+    });
+
+    // Update the graph and its associated content.
+    chart.src = selection.src;
+    chart.alt = selection.alt;
+    chart.setAttribute("aria-label", `Enlarge graph: ${selection.alt}`);
+
+    caption.textContent = selection.caption;
+    finding.textContent = selection.finding;
+  });
+
+
+  // ---------- Interactive route simulator ----------
+
+  function updatePlayerRoute(slider) {
+    const demo = slider.closest(".player-route-demo");
+
+    const clicks = Number(slider.value);
+    const shortestDistance = 3;
+    const excessClicks = clicks - shortestDistance;
+
+    // Update the displayed values.
+    demo.querySelector("#player-click-count").textContent = clicks;
+
+    demo.querySelector("#player-excess-formula").textContent =
+      `${clicks} − ${shortestDistance} = ${excessClicks}`;
+
+    demo.querySelector("#player-excess-feedback").textContent =
+      excessClicks === 0
+        ? "Perfect! You found a shortest possible route."
+        : `You used ${excessClicks} more ${
+            excessClicks === 1 ? "click" : "clicks"
+          } than necessary.`;
+
+    // Update the slider progress.
+    const progress =
+      ((clicks - Number(slider.min)) /
+        (Number(slider.max) - Number(slider.min))) * 100;
+
+    slider.style.setProperty(
+      "--player-slider-progress",
+      `${progress}%`
+    );
+
+    // Build the route visualization.
+    const width = 320;
+    const padding = 8;
+    const y = 12;
+    const step = (width - 2 * padding) / clicks;
+
+    let lines = "";
+    let points = "";
+
+    for (let i = 0; i < clicks; i++) {
+      const x1 = padding + i * step;
+      const x2 = padding + (i + 1) * step;
+
+      const color =
+        i < shortestDistance ? "#397c79" : "#c47b66";
+
+      lines += `
+        <line x1="${x1}" y1="${y}"
+              x2="${x2}" y2="${y}"
+              stroke="${color}"
+              stroke-width="2.5"
+              stroke-linecap="round"/>
+      `;
+    }
+
+    for (let i = 0; i <= clicks; i++) {
+      const x = padding + i * step;
+
+      const color =
+        i === 0
+          ? "#234744"
+          : i <= shortestDistance
+            ? "#397c79"
+            : "#c47b66";
+
+      points += `
+        <circle cx="${x}" cy="${y}"
+                r="4.5" fill="${color}"/>
+      `;
+    }
+
+    demo.querySelector("#player-route-visual").innerHTML = `
+      <svg viewBox="0 0 320 24"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img"
+           aria-label="${clicks} clicks, including ${excessClicks} excess clicks">
+        ${lines}
+        ${points}
+      </svg>
+    `;
+  }
+
+  // React to slider movements.
+  document.addEventListener("input", (event) => {
+    if (event.target.id === "player-click-slider") {
+      updatePlayerRoute(event.target);
+    }
+  });
+
+  // Initialize the simulator when the book pages are loaded.
+  const playerRouteObserver = new MutationObserver(() => {
+    const slider = document.getElementById("player-click-slider");
+
+    if (slider) {
+      playerRouteObserver.disconnect();
+      updatePlayerRoute(slider);
+    }
+  });
+
+  const initialPlayerSlider =
+    document.getElementById("player-click-slider");
+
+  if (initialPlayerSlider) {
+    updatePlayerRoute(initialPlayerSlider);
+  } else {
+    playerRouteObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+
+  // ---------- Individual learning prediction ----------
+
+  document.addEventListener("input", (event) => {
+    const slider = event.target;
+
+    if (slider.id !== "player-slope-slider") return;
+
+    const prediction = Number(slider.value);
+    const page = slider.closest(".page-content");
+
+    page.querySelector("#player-slope-prediction").textContent =
+      `${prediction}%`;
+
+    slider.style.setProperty(
+      "--player-slider-progress",
+      `${prediction}%`
+    );
+  });
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("#player-slope-reveal");
+    if (!button) return;
+
+    const page = button.closest(".page-content");
+
+    const prediction = Number(
+      page.querySelector("#player-slope-slider").value
+    );
+
+    const observed = (82 / 178) * 100;
+    const difference = Math.abs(prediction - observed);
+
+    const results = page.querySelector("#player-slope-results");
+
+    // Update the prediction summary.
+    page.querySelector("#player-predicted-value").textContent =
+      `${prediction}%`;
+
+    page.querySelector("#player-prediction-feedback").textContent =
+      `You were ${difference.toFixed(1)} percentage points away from the observed result!`;
+
+    // Hide the prediction and illustrative slopes.
+    page.querySelector(".player-slope-comparison").hidden = true;
+    page.querySelector(".player-slope-guess").hidden = true;
+
+    // Reveal the actual results.
+    results.hidden = false;
+  });
+
+
+  // ---------- Game difficulty prediction ----------
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-difficulty-option]");
+    if (!button) return;
+
+    const quiz = button.closest(".player-difficulty-guess");
+    if (!quiz) return;
+
+    const prediction = button.textContent.trim();
+    const feedback = quiz.querySelector(".player-difficulty-feedback");
+
+    // Record the selected prediction.
+    quiz.querySelector("#player-difficulty-prediction").textContent =
+      `Your prediction: ${prediction}.`;
+
+    // Hide the question and available answers.
+    quiz.querySelectorAll(":scope > p").forEach((element) => {
+      element.hidden = true;
+    });
+
+    quiz.querySelector(".player-difficulty-options").hidden = true;
+
+    // Display the recorded prediction.
+    feedback.hidden = false;
+
+    // Reveal the results on the opposite page.
+    const conclusionPage = document.querySelector(
+      '[data-page-id="player-conclusion"]'
+    );
+
+    if (conclusionPage) {
+      conclusionPage.hidden = false;
+    }
+  });
+
 })();

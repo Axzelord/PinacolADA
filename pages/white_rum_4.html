@@ -1,8 +1,67 @@
-<div class="page-content">
-  <p class="eyebrow">1.2 · Frequent identifiers</p>
+<div class="page-content" id="player-efficiency">
+
+  <p class="eyebrow">1.2 · Navigation efficiency</p>
+
+  <h2>Practice doesn't always make perfect...</h2>
+
+  <p>
+    Do players take fewer unnecessary clicks
+    as they gain experience?
+  </p>
+
+  <div class="player-cohort-options">
+
+    <button type="button"
+            data-player-cohort="all"
+            aria-pressed="true">
+      All players
+    </button>
+
+    <button type="button"
+            data-player-cohort="fixed"
+            aria-pressed="false">
+      Fixed cohort
+    </button>
+
+  </div>
+
   <figure class="chart-box evidence-figure">
-    <img src="data/clicking-experience.png" alt="Among frequent identifiers, mean excess clicks fluctuate over the first 30 games, while the median remains at two for most games.">
-    <figcaption>Mean with 95% confidence interval, median, and completed-game count.</figcaption>
+
+    <img id="player-efficiency-chart"
+         src="data/players/figure_1.1.png"
+         alt="Mean and median excess clicks across successive games for all player identifiers.">
+
+    <figcaption id="player-efficiency-caption">
+      Mean and median excess clicks across the first
+      30 recorded attempts, considering completed games only.
+      Fewer identifiers contribute to later attempts.
+    </figcaption>
+
   </figure>
-  <div class="dose dose--takeaway"><span class="dose-label">Takeaway</span>The fixed cohort confirms the population-level result, but cannot rule out individual learning.</div>
+
+  <div class="dose">
+
+    <span class="dose-label">Finding</span>
+
+    <span id="player-efficiency-finding">
+      Mean excess clicks fluctuate around 3,
+      while the median remains close to 2.
+      There is no sustained decrease with experience.
+    </span>
+
+  </div>
+
+  <section class="player-individual-transition">
+
+    <p class="player-transition-title">
+      But what about individual players?
+    </p>
+
+    <p>
+      An average can hide very different learning trajectories.
+      Could some players improve while others struggle?
+    </p>
+
+  </section>
+
 </div>

@@ -14,6 +14,8 @@
     'white_rum_3.html',
     'white_rum_4.html',
     'white_rum_5.html',
+    'white_rum_5b.html',
+    'white_rum_6a.html',
     'white_rum_6.html',
     'white_rum_7.html',
     'white_rum_8.html',
@@ -850,7 +852,7 @@
       const x2 = padding + (i + 1) * step;
 
       const color =
-        i < shortestDistance ? "#397c79" : "#c47b66";
+        i < shortestDistance ? "#0F766E" : "#E5484D";
 
       lines += `
         <line x1="${x1}" y1="${y}"
@@ -866,10 +868,10 @@
 
       const color =
         i === 0
-          ? "#234744"
+          ? "#0B3D3A"
           : i <= shortestDistance
-            ? "#397c79"
-            : "#c47b66";
+            ? "#0F766E"
+            : "#E5484D";
 
       points += `
         <circle cx="${x}" cy="${y}"
@@ -1005,3 +1007,13 @@
   });
 
 })();
+// (test) slope quiz on the Part 1 page "Who actually improves?"
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-slope-option]');
+  if (!button) return;
+  const quiz = button.closest('.player-slope-quiz');
+  const right = button.dataset.slopeOption === 'half';
+  quiz.querySelectorAll('[data-slope-option]').forEach((b) => { b.disabled = true; });
+  quiz.querySelector('[data-slope-feedback]').textContent = right ? 'Well guessed!' : 'Not quite.';
+  quiz.querySelector('.player-slope-answer').hidden = false;
+});

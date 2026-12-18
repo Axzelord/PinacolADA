@@ -1541,57 +1541,6 @@ code {
 
 /* Player experience — prediction quiz */
 
-[data-guess="player-experience"] .guess-options {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 5px;
-  counter-reset: player-option;
-}
-
-[data-guess="player-experience"] .guess-options button {
-  counter-increment: player-option;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 4px 10px;
-
-  background: rgba(255, 250, 235, 0.35);
-  border: 1px solid #bba16a;
-  border-radius: 5px;
-
-  color: #234744;
-  font-family: Georgia, serif;
-  font-size: 0.75rem;
-  font-weight: normal;
-  line-height: 1.2;
-  text-align: left;
-
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-[data-guess="player-experience"] .guess-options button::before {
-  content: counter(player-option, upper-alpha);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-
-  background: #e3d6b4;
-  color: #8b713d;
-  font-size: 0.65rem;
-}
-
-[data-guess="player-experience"] .guess-options button:hover,
-[data-guess="player-experience"] .guess-options button:focus-visible {
-  background: rgba(57, 124, 121, 0.12);
-  border-color: #397c79;
-}
-
 /* Player experience — interactive reveal */
 
 .player-guess [hidden],
@@ -1637,9 +1586,9 @@ code {
   padding: 2px;
   margin: 0 0 6px;
 
-  border: 1px solid #bba16a;
+  border: none;
   border-radius: 6px;
-  background: rgba(255, 250, 235, 0.25);
+  background: transparent;
 }
 
 .player-cohort-options button {
@@ -1649,9 +1598,9 @@ code {
   border-radius: 4px;
   background: transparent;
 
-  color: #234744;
-  font-family: Georgia, serif;
-  font-size: 0.65rem;
+  color: var(--palm-deep);
+  font-family: var(--font-main);
+  font-size: 0.91em;
   line-height: 1.2;
   text-align: center;
 
@@ -1660,11 +1609,11 @@ code {
 }
 
 .player-cohort-options button:hover {
-  background: rgba(57, 124, 121, 0.12);
+  background: rgba(15, 118, 110, 0.12);
 }
 
 .player-cohort-options button[aria-pressed="true"] {
-  background: #234744;
+  background: var(--palm-deep);
   color: #f5ebd5;
 }
 
@@ -1673,14 +1622,14 @@ code {
    ================================================== */
 
 #cohort {
-  --player-body-size: 0.70rem;
-  --player-section-size: 0.60rem;
-  --player-caption-size: 0.55rem;
+  --player-body-size: 1em;
+  --player-section-size: 1em;
+  --player-caption-size: 0.85em;
 
-  --player-green: #397c79;
-  --player-dark-green: #234744;
-  --player-coral: #c47b66;
-  --player-gold: #c49a48;
+  --player-green: var(--palm);
+  --player-dark-green: var(--palm-deep);
+  --player-coral: var(--cherry);
+  --player-gold: var(--gold);
   --player-divider: #c5b48b;
 }
 
@@ -1689,12 +1638,12 @@ code {
 #cohort .ingredient-icon {
   width: 28px;
   height: 28px;
-  font-size: 0.7rem;
+  font-size: 0.98em;
   margin-bottom: 4px;
 }
 
 #cohort .eyebrow {
-  font-size: 0.48rem;
+  font-size: 0.67em;
   margin-bottom: 3px;
 }
 
@@ -1705,7 +1654,7 @@ code {
 #player-difficulty h2,
 #player-conclusion h2,
 #player-takeaways h2 {
-  font-size: 1.10rem;
+  font-size: 1.54em;
   line-height: 1.15;
   margin: 0 0 8px;
 }
@@ -1721,8 +1670,8 @@ code {
 #cohort .player-metric-formula {
   text-align: center;
   color: var(--player-dark-green);
-  font-family: Georgia, serif;
-  font-size: 1rem;
+  font-family: var(--font-main);
+  font-size: 1.40em;
   line-height: 1.2;
   margin: 5px 0;
 }
@@ -1731,31 +1680,31 @@ code {
   text-align: center;
   font-size: var(--player-caption-size);
   line-height: 1.2;
-  color: #746b58;
+  color: var(--muted);
   margin: 0 0 8px;
 }
 
 /* Interactive route simulator */
 
 #cohort .player-route-demo {
-  border-top: 1px solid var(--player-divider);
+  border-top: none;
   padding-top: 6px;
   margin-top: 4px;
 }
 
 #cohort .player-demo-title,
 #cohort .player-interpretation-title {
-  font-family: monospace;
+  font-family: var(--font-main);
   font-size: var(--player-section-size);
   font-weight: bold;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.06em;
   line-height: 1.2;
   margin: 0 0 5px;
 }
 
 #cohort .player-demo-title {
-  color: #b96356;
+  color: var(--cherry);
 }
 
 #cohort .player-demo-description {
@@ -1776,7 +1725,7 @@ code {
 
 #player-click-count {
   color: var(--player-dark-green);
-  font-size: 0.95rem;
+  font-size: 1.33em;
   font-weight: bold;
   line-height: 1.1;
 }
@@ -1814,19 +1763,19 @@ code {
 
   width: 13px;
   height: 13px;
-  border: 2px solid #c49a48;
+  border: 2px solid var(--gold);
   border-radius: 50%;
 
-  background: #234744;
+  background: var(--palm-deep);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
 #player-click-slider::-moz-range-thumb {
   width: 11px;
   height: 11px;
-  border: 2px solid #c49a48;
+  border: 2px solid var(--gold);
   border-radius: 50%;
-  background: #234744;
+  background: var(--palm-deep);
 }
 
 #player-click-slider:focus-visible {
@@ -1844,7 +1793,7 @@ code {
   margin: 0 auto;
 
   color: var(--player-dark-green);
-  font-family: monospace;
+  font-family: var(--font-main);
   font-size: var(--player-caption-size);
 }
 
@@ -1905,14 +1854,14 @@ code {
 
 #cohort .player-route-result .dose-label,
 #cohort .player-next-question .dose-label {
-  font-size: 0.48rem;
+  font-size: 0.67em;
   line-height: 1.1;
   margin: 0;
 }
 
 #player-excess-formula {
   color: var(--player-dark-green);
-  font-size: 0.90rem;
+  font-size: 1.26em;
   font-weight: bold;
   line-height: 1.15;
   margin: 2px 0;
@@ -1927,7 +1876,7 @@ code {
 /* Metric interpretation */
 
 #cohort .player-metric-interpretation {
-  border-top: 1px solid var(--player-divider);
+  border-top: none;
   margin-top: 10px;
   padding-top: 7px;
 }
@@ -1963,8 +1912,8 @@ code {
   border-radius: 4px;
   color: #fffaf0;
 
-  font-family: Georgia, serif;
-  font-size: 0.68rem;
+  font-family: var(--font-main);
+  font-size: 0.95em;
   font-weight: bold;
 }
 
@@ -2022,20 +1971,20 @@ code {
 #player-conclusion .eyebrow,
 #player-takeaways .eyebrow,
 #player-transition .eyebrow {
-  font-size: 0.48rem;
+  font-size: 0.67em;
 }
 
 #player-efficiency p,
 #player-individual p,
 #player-slopes p,
 #player-difficulty p {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   margin: 0 0 8px;
 }
 
 #player-efficiency .player-cohort-options button {
-  font-size: 0.65rem;
+  font-size: 0.91em;
   padding: 4px 8px;
 }
 
@@ -2059,34 +2008,34 @@ code {
 #player-individual figcaption,
 #player-slope-results figcaption,
 #player-conclusion figcaption {
-  font-size: 0.55rem;
+  font-size: 0.77em;
   line-height: 1.3;
   margin-top: 5px;
 }
 
 #player-efficiency .dose {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   padding: 6px 9px;
   margin: 8px 0;
 }
 
 #player-efficiency .dose-label {
-  font-size: 0.55rem;
+  font-size: 0.77em;
 }
 
 #player-efficiency .player-individual-transition {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   margin-top: 10px;
   padding-top: 8px;
 }
 
 #player-efficiency .player-transition-title {
-  font-family: monospace;
-  font-size: 0.60rem;
+  font-family: var(--font-main);
+  font-size: 0.84em;
   font-weight: bold;
-  text-transform: uppercase;
-  color: #397c79;
+  text-transform: none;
+  color: var(--palm);
   margin-bottom: 5px;
 }
 
@@ -2101,8 +2050,8 @@ code {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 1rem;
-  color: #234744;
+  font-size: 1.40em;
+  color: var(--palm-deep);
   margin: 6px 0 10px;
 }
 
@@ -2116,7 +2065,7 @@ code {
 #player-individual .player-fraction > span:first-child {
   width: 100%;
   text-align: center;
-  border-bottom: 1px solid #234744;
+  border-bottom: none;
   padding: 0 5px 3px;
 }
 
@@ -2139,29 +2088,29 @@ code {
   align-items: center;
   gap: 3px;
   padding: 6px 8px;
-  border: 1px solid #c5b48b;
+  border: none;
   border-radius: 5px;
-  background: rgba(255, 250, 235, 0.25);
-  font-size: 0.70rem;
+  background: transparent;
+  font-size: 0.98em;
 }
 
 #player-individual .player-rec-value {
-  font-size: 0.85rem;
+  font-size: 1.19em;
   font-weight: bold;
 }
 
 #player-individual .player-rec-case:first-child
 .player-rec-value {
-  color: #b16d59;
+  color: var(--cherry);
 }
 
 #player-individual .player-rec-case:last-child
 .player-rec-value {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-individual .player-rec-explanation {
-  font-size: 0.60rem;
+  font-size: 0.84em;
   font-style: italic;
   text-align: center;
   margin: 5px 0 8px;
@@ -2188,15 +2137,15 @@ code {
 /* Transition to individual slopes */
 
 #player-individual .player-heatmap-finding {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 8px;
   margin-top: 8px;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
 }
 
 #player-individual .player-heatmap-finding strong {
-  color: #234744;
+  color: var(--palm-deep);
 }
 
 /* ==================================================
@@ -2218,9 +2167,9 @@ code {
   align-items: center;
   gap: 4px;
   padding: 8px 12px;
-  border: 1px solid #c5b48b;
+  border: none;
   border-radius: 5px;
-  background: rgba(255, 250, 235, 0.25);
+  background: transparent;
 }
 
 #player-slopes .player-slope-case svg {
@@ -2231,49 +2180,49 @@ code {
 }
 
 #player-slopes .player-slope-case strong {
-  font-size: 0.70rem;
+  font-size: 0.98em;
 }
 
 #player-slopes .player-slope-case span {
-  font-size: 0.60rem;
+  font-size: 0.84em;
 }
 
 #player-slopes .player-slope-case:first-child strong {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-slopes .player-slope-case:last-child strong {
-  color: #b16d59;
+  color: var(--cherry);
 }
 
 /* Prediction section */
 
 #player-slopes .player-slope-guess {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 10px;
   margin-top: 10px;
 }
 
 #player-slopes .player-section-title {
-  font-family: monospace;
-  font-size: 0.60rem;
+  font-family: var(--font-main);
+  font-size: 0.84em;
   font-weight: bold;
-  text-transform: uppercase;
-  color: #c47b66;
+  text-transform: none;
+  color: var(--cherry);
 }
 
 #player-slopes .player-slider-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   margin: 10px 0 5px;
 }
 
 #player-slope-prediction {
-  font-size: 0.90rem;
+  font-size: 1.26em;
   font-weight: bold;
-  color: #234744;
+  color: var(--palm-deep);
 }
 
 /* Prediction slider */
@@ -2288,8 +2237,8 @@ code {
   border-radius: 5px;
   background: linear-gradient(
     to right,
-    #397c79 0%,
-    #397c79 var(--player-slider-progress, 50%),
+    var(--palm) 0%,
+    var(--palm) var(--player-slider-progress, 50%),
     #d6c9a5 var(--player-slider-progress, 50%),
     #d6c9a5 100%
   );
@@ -2301,18 +2250,18 @@ code {
   -webkit-appearance: none;
   width: 13px;
   height: 13px;
-  border: 2px solid #c49a48;
+  border: 2px solid var(--gold);
   border-radius: 50%;
-  background: #234744;
+  background: var(--palm-deep);
   cursor: pointer;
 }
 
 #player-slope-slider::-moz-range-thumb {
   width: 13px;
   height: 13px;
-  border: 2px solid #c49a48;
+  border: 2px solid var(--gold);
   border-radius: 50%;
-  background: #234744;
+  background: var(--palm-deep);
   cursor: pointer;
 }
 
@@ -2322,23 +2271,23 @@ code {
   display: block;
   width: 100%;
   padding: 7px 12px;
-  border: 1px solid #bba16a;
+  border: none;
   border-radius: 5px;
-  background: #234744;
+  background: var(--palm-deep);
   color: #f5ebd5;
-  font-family: Georgia, serif;
-  font-size: 0.70rem;
+  font-family: var(--font-main);
+  font-size: 0.98em;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
 
 #player-slope-reveal:hover {
-  background: #397c79;
-  border-color: #c49a48;
+  background: var(--palm);
+  border-color: var(--gold);
 }
 
 #player-slope-reveal:focus-visible {
-  outline: 2px solid #c49a48;
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -2360,7 +2309,7 @@ code {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 8px;
   margin-bottom: 4px;
 }
@@ -2373,24 +2322,24 @@ code {
 }
 
 #player-slopes .player-prediction-stat span {
-  font-family: monospace;
-  font-size: 0.55rem;
-  text-transform: uppercase;
-  color: #8b7955;
+  font-family: var(--font-main);
+  font-size: 0.77em;
+  text-transform: none;
+  color: var(--muted);
 }
 
 #player-slopes .player-prediction-stat strong {
-  font-size: 1.10rem;
+  font-size: 1.54em;
   line-height: 1.1;
-  color: #234744;
+  color: var(--palm-deep);
 }
 
 #player-slopes .player-prediction-stat .player-observed-value {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-slopes #player-prediction-feedback {
-  font-size: 0.60rem;
+  font-size: 0.84em;
   font-style: italic;
   text-align: center;
   margin: 5px 0 5px;
@@ -2414,19 +2363,19 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.91em;
   font-weight: bold;
   color: #fff8e6;
 }
 
 #player-slopes .player-slope-negative {
   width: 46.1%;
-  background: #397c79;
+  background: var(--palm);
 }
 
 #player-slopes .player-slope-positive {
   width: 53.9%;
-  background: #c47b66;
+  background: var(--cherry);
 }
 
 #player-slopes .player-slope-labels {
@@ -2442,15 +2391,15 @@ code {
 }
 
 #player-slopes .player-slope-labels strong {
-  font-size: 0.65rem;
+  font-size: 0.91em;
 }
 
 #player-slopes .player-slope-labels span {
-  font-size: 0.55rem;
+  font-size: 0.77em;
 }
 
 #player-slopes .player-negative-label strong {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-slopes .player-positive-label {
@@ -2458,7 +2407,7 @@ code {
 }
 
 #player-slopes .player-positive-label strong {
-  color: #b16d59;
+  color: var(--cherry);
 }
 
 /* Individual learning slopes histogram */
@@ -2482,41 +2431,41 @@ code {
 /* Scientific interpretation */
 
 #player-slopes .player-slope-interpretation {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 8px;
   margin-top: 8px;
 }
 
 #player-slopes .player-slope-interpretation
 .player-section-title {
-  color: #397c79;
-  font-size: 0.60rem;
+  color: var(--palm);
+  font-size: 0.84em;
   margin-bottom: 6px;
 }
 
 #player-slopes .player-slope-interpretation p {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   margin-bottom: 5px;
 }
 
 #player-slopes .player-slope-interpretation
 .player-slope-note {
-  font-size: 0.55rem;
+  font-size: 0.77em;
   font-style: italic;
-  color: #8b7955;
+  color: var(--muted);
 }
 
 /* Transition to game difficulty */
 
 #player-slopes .player-slope-transition {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 8px;
   margin-top: 8px;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   font-weight: bold;
-  color: #234744;
+  color: var(--palm-deep);
 }
 
 /* ==================================================
@@ -2524,11 +2473,11 @@ code {
    ================================================== */
 
 #player-difficulty .player-section-title {
-  font-family: monospace;
-  font-size: 0.60rem;
+  font-family: var(--font-main);
+  font-size: 0.84em;
   font-weight: bold;
-  text-transform: uppercase;
-  color: #397c79;
+  text-transform: none;
+  color: var(--palm);
   margin: 10px 0 7px;
 }
 
@@ -2541,25 +2490,25 @@ code {
 }
 
 #player-difficulty .player-difficulty-case {
-  border: 1px solid #c5b48b;
+  border: none;
   border-radius: 6px;
   padding: 7px 12px;
-  background: rgba(255, 250, 235, 0.20);
+  background: transparent;
 }
 
 #player-difficulty .player-difficulty-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.70rem;
+  font-size: 0.98em;
 }
 
 #player-difficulty .player-difficulty-header strong {
-  font-size: 0.80rem;
+  font-size: 1.12em;
 }
 
 #player-difficulty .player-difficulty-easy strong {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-difficulty .player-difficulty-medium strong {
@@ -2567,7 +2516,7 @@ code {
 }
 
 #player-difficulty .player-difficulty-hard strong {
-  color: #b16d59;
+  color: var(--cherry);
 }
 
 #player-difficulty .player-difficulty-case svg {
@@ -2579,23 +2528,23 @@ code {
 }
 
 #player-difficulty .player-difficulty-note {
-  font-size: 0.55rem;
+  font-size: 0.77em;
   font-style: italic;
-  color: #8b7955;
+  color: var(--muted);
   margin: 7px 0 10px;
 }
 
 /* Prediction quiz */
 
 #player-difficulty .player-difficulty-guess {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 5px;
   margin-top: 10px;
 }
 
 #player-difficulty .player-difficulty-guess
 .player-section-title {
-  color: #c47b66;
+  color: var(--cherry);
 }
 
 #player-difficulty .player-difficulty-options {
@@ -2612,12 +2561,12 @@ code {
   gap: 8px;
   width: 100%;
   padding: 5px 10px;
-  border: 1px solid #bba16a;
+  border: none;
   border-radius: 5px;
-  background: rgba(255, 250, 235, 0.35);
-  color: #234744;
-  font-family: Georgia, serif;
-  font-size: 0.70rem;
+  background: transparent;
+  color: var(--palm-deep);
+  font-family: var(--font-main);
+  font-size: 0.98em;
   line-height: 1.2;
   text-align: left;
   cursor: pointer;
@@ -2634,20 +2583,20 @@ code {
   border-radius: 50%;
   background: #e3d6b4;
   color: #8b713d;
-  font-size: 0.65rem;
+  font-size: 0.91em;
 }
 
 #player-difficulty .player-difficulty-options button:hover,
 #player-difficulty .player-difficulty-options button:focus-visible {
-  background: rgba(57, 124, 121, 0.12);
-  border-color: #397c79;
+  background: rgba(15, 118, 110, 0.12);
+  border-color: var(--palm);
 }
 
 /* Prediction feedback */
 
 #player-difficulty .player-difficulty-feedback {
   padding: 7px 10px;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
 }
 
@@ -2660,7 +2609,7 @@ code {
    ================================================== */
 
 #player-conclusion p {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   margin-bottom: 8px;
 }
@@ -2687,17 +2636,17 @@ code {
 /* Interpretation */
 
 #player-conclusion .player-difficulty-interpretation {
-  border-top: 1px solid #c5b48b;
+  border-top: none;
   padding-top: 7px;
   margin-top: 8px;
 }
 
 #player-conclusion .player-section-title {
-  font-family: monospace;
-  font-size: 0.60rem;
+  font-family: var(--font-main);
+  font-size: 0.84em;
   font-weight: bold;
-  text-transform: uppercase;
-  color: #397c79;
+  text-transform: none;
+  color: var(--palm);
   margin: 0 0 7px;
 }
 
@@ -2706,7 +2655,7 @@ code {
   grid-template-columns: 65px 1fr;
   align-items: center;
   gap: 8px;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   padding: 5px 8px;
   margin-bottom: 5px;
@@ -2715,16 +2664,16 @@ code {
 }
 
 #player-conclusion .player-insight-easy {
-  border-color: #65ad91;
+  border-color: var(--palm);
   background: rgba(101, 173, 145, 0.08);
 }
 
 #player-conclusion .player-insight-easy strong {
-  color: #397c79;
+  color: var(--palm);
 }
 
 #player-conclusion .player-insight-medium {
-  border-color: #e1bc6c;
+  border-color: var(--gold);
   background: rgba(225, 188, 108, 0.08);
 }
 
@@ -2733,25 +2682,25 @@ code {
 }
 
 #player-conclusion .player-insight-hard {
-  border-color: #ce7b75;
+  border-color: var(--cherry);
   background: rgba(206, 123, 117, 0.08);
 }
 
 #player-conclusion .player-insight-hard strong {
-  color: #b16d59;
+  color: var(--cherry);
 }
 
 /* Final finding */
 
 #player-conclusion .player-difficulty-finding {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.3;
   padding: 6px 9px;
   margin-top: 8px;
 }
 
 #player-conclusion .dose-label {
-  font-size: 0.55rem;
+  font-size: 0.77em;
 }
 
 /* ==================================================
@@ -2761,11 +2710,11 @@ code {
 #player-takeaways .ingredient-icon {
   width: 28px;
   height: 28px;
-  font-size: 0.85rem;
+  font-size: 1.19em;
 }
 
 #player-takeaways p {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.35;
   margin: 0 0 8px;
 }
@@ -2782,26 +2731,26 @@ code {
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid #c5b48b;
+  border-top: none;
 }
 
 #player-takeaways .player-takeaway-number {
-  font-family: Georgia, serif;
-  font-size: 1.45rem;
+  font-family: var(--font-main);
+  font-size: 2.03em;
   font-weight: bold;
-  color: #397c79;
+  color: var(--palm);
   text-align: center;
 }
 
 #player-takeaways .player-takeaway-text strong {
   display: block;
-  font-size: 0.80rem;
-  color: #234744;
+  font-size: 1.12em;
+  color: var(--palm-deep);
   margin-bottom: 4px;
 }
 
 #player-takeaways .player-takeaway-text p {
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.35;
   margin: 0;
 }
@@ -2811,19 +2760,19 @@ code {
 #player-takeaways .player-takeaway-final {
   padding: 10px 12px;
   margin-top: 10px;
-  font-size: 0.70rem;
+  font-size: 0.98em;
   line-height: 1.35;
 }
 
 #player-takeaways .player-takeaway-final .dose-label {
-  font-size: 0.55rem;
+  font-size: 0.77em;
   margin-bottom: 6px;
 }
 
 #player-takeaways .player-takeaway-final strong {
   display: block;
-  font-size: 0.85rem;
-  color: #234744;
+  font-size: 1.19em;
+  color: var(--palm-deep);
   margin-bottom: 6px;
 }
 
@@ -2834,7 +2783,7 @@ code {
 /* Methodological note */
 
 #player-takeaways .player-takeaway-note {
-  font-size: 0.55rem;
+  font-size: 0.77em;
   font-style: italic;
   color: #8c7d5c;
   line-height: 1.3;
@@ -2846,13 +2795,13 @@ code {
    ================================================== */
 
 #player-transition h2 {
-  font-size: 1.30rem;
+  font-size: 1.82em;
   line-height: 1.15;
   margin: 0 0 12px;
 }
 
 #player-transition .player-transition-intro {
-  font-size: 0.75rem;
+  font-size: 1.05em;
   line-height: 1.4;
   margin-bottom: 12px;
 }
@@ -2884,18 +2833,18 @@ code {
 }
 
 #player-transition .player-ingredient-step strong {
-  font-size: 0.85rem;
-  color: #234744;
+  font-size: 1.19em;
+  color: var(--palm-deep);
 }
 
 #player-transition .player-ingredient-step span {
-  font-size: 0.60rem;
+  font-size: 0.84em;
   color: #8b7958;
 }
 
 #player-transition .player-ingredient-arrow {
-  font-size: 1.65rem;
-  color: #c49a48;
+  font-size: 2.31em;
+  color: var(--gold);
 }
 
 /* Central message */
@@ -2904,27 +2853,27 @@ code {
   text-align: center;
   padding: 16px 4px;
   margin: 14px 0;
-  border-top: 1px solid #c5b48b;
-  border-bottom: 1px solid #c5b48b;
+  border-top: none;
+  border-bottom: none;
 }
 
 #player-transition .player-transition-message p {
-  font-size: 0.95rem;
-  color: #234744;
+  font-size: 1.33em;
+  color: var(--palm-deep);
   margin: 0 0 4px;
 }
 
 #player-transition .player-transition-message strong {
   display: block;
-  font-size: 1.30rem;
-  color: #397c79;
+  font-size: 1.82em;
+  color: var(--palm);
   line-height: 1.2;
 }
 
 /* Transition questions */
 
 #player-transition .player-transition-questions p {
-  font-size: 0.75rem;
+  font-size: 1.05em;
   line-height: 1.4;
   margin: 0 0 8px;
 }
@@ -2935,32 +2884,32 @@ code {
   text-align: center;
   margin-top: 16px;
   padding: 12px 8px;
-  border: 1px solid #c5b48b;
+  border: none;
   border-radius: 6px;
-  background: rgba(255, 250, 235, 0.25);
+  background: transparent;
 }
 
 #player-transition .player-next-ingredient-label {
-  font-family: monospace;
-  font-size: 0.55rem;
+  font-family: var(--font-main);
+  font-size: 0.77em;
   letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #397c79;
+  text-transform: none;
+  color: var(--palm);
 }
 
 #player-transition .player-next-ingredient-icon {
-  font-size: 1.8rem;
+  font-size: 2.52em;
   margin: 6px 0;
 }
 
 #player-transition .player-next-ingredient h3 {
-  font-size: 1rem;
-  color: #234744;
+  font-size: 1.40em;
+  color: var(--palm-deep);
   margin: 0 0 5px;
 }
 
 #player-transition .player-next-ingredient p {
-  font-size: 0.65rem;
+  font-size: 0.91em;
   font-style: italic;
   color: #8b7958;
   margin: 0;
@@ -3077,3 +3026,115 @@ code {
   opacity: 0.8;
 }
 
+
+/* ===== Part 1 aligned with the shared design ===== */
+.player-metric-formula, .player-metric-formula i, .player-fraction i { font-family: var(--font-main) !important; font-style: normal !important; }
+.player-cohort-options { display: flex !important; gap: 0.5em; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 0 0.6em !important; width: auto !important; }
+.player-cohort-options button, #player-slope-reveal, #player-difficulty .player-difficulty-options button {
+  flex: none !important; width: auto !important; padding: 0.25em 0.65em !important; color: var(--palm-deep) !important;
+  background: var(--cream) !important; border: 1px solid var(--palm) !important; border-radius: 3px !important;
+  font: 600 0.85em var(--font-mono) !important; box-shadow: none !important;
+}
+.player-cohort-options button[aria-pressed="true"], .player-cohort-options button:hover { color: var(--cream) !important; background: var(--palm) !important; }
+#player-difficulty .player-difficulty-options { display: flex !important; flex-wrap: wrap; gap: 0.5em; }
+#player-difficulty .player-difficulty-options button::before { content: none !important; display: none !important; }
+#cohort .player-slider-header, #player-click-slider { display: none !important; }
+[id^="player-"] .eyebrow, #cohort .eyebrow, #training .eyebrow { font-size: 0.62em !important; }
+#cohort h2, [id^="player-"] h2 { font-size: 1.9em !important; line-height: 1.1 !important; margin: 0 0 0.6em !important; }
+
+#player-slopes .player-slope-comparison { grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin: 4px 0 !important; }
+#player-slopes .player-slope-case { padding: 0 !important; }
+#player-slopes .player-slope-case svg { width: 70% !important; }
+#player-difficulty .player-difficulty-case { border: none !important; background: transparent !important; }
+#player-individual .player-fraction > span:first-child { border-bottom: 1.5px solid currentColor !important; padding: 0 0.2em; }
+/* (test) red titles like the recipe pages */
+.player-red-title, #cohort .player-red-title {
+  margin: 1em 0 0.2em !important; font: 600 0.62em var(--font-mono) !important;
+  text-transform: uppercase !important; letter-spacing: 0.12em !important; color: var(--cherry) !important;
+}
+/* (test) formulas in a red box, like the yellow and green boxes */
+.player-formula-box {
+  margin: 0.6em 0 !important; padding: 0.6em 1em !important; text-align: center;
+  background: rgba(229, 72, 77, 0.10) !important; border-left: 4px solid var(--cherry) !important; border-radius: 4px !important;
+  font: 1.25em var(--font-main) !important; color: var(--palm-deep);
+}
+.player-formula-box .player-fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; }
+.player-formula-box .player-fraction > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 0.3em 2px; }
+/* (test) difficulty rows aligned */
+.player-diff-rows { display: grid; gap: 0.3em; margin: 0.3em 0 0.6em; }
+.player-diff-row { display: grid; grid-template-columns: 5em 1fr 6em; align-items: center; gap: 0.6em; }
+.player-diff-row svg { width: 100%; height: auto; display: block; }
+.player-diff-row span { text-align: right; color: var(--muted); }
+.player-diff-row.easy strong { color: var(--palm); } .player-diff-row.medium strong { color: var(--gold); } .player-diff-row.hard strong { color: var(--cherry); }
+/* (test) emojis in medallions like the part openers */
+.player-emoji-sum { display: flex !important; justify-content: center; align-items: center; gap: 1em; margin: 1em 0 1.2em !important; }
+.player-emoji-sum .ingredient-icon { margin: 0 !important; width: 3.4em !important; height: 3.4em !important; font-size: 1.3em !important; }
+.player-emoji-plus { font: 1.8em var(--font-title); color: var(--gold); }
+/* (test) slope sketches */
+#player-slopes-intro .player-slope-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0.4em 0; }
+#player-slopes-intro .player-slope-case { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+#player-slopes-intro .player-slope-case svg { width: 75%; height: auto; }
+#player-slopes-intro .player-slope-case strong { font-family: var(--font-main); }
+#player-slopes-intro .player-slope-case:first-child strong { color: var(--palm); }
+#player-slopes-intro .player-slope-case:last-child strong { color: var(--cherry); }
+#player-slopes-intro .player-slope-case span { color: var(--muted); font-size: 0.9em; }
+#player-individual .recipe-meta dd { margin-bottom: 0.2em; }
+/* (test) round 3 */
+.player-red-title, #cohort .player-red-title { font-size: 0.78em !important; }
+/* bold green -> bold black (formulas included) */
+[id^="player-"] strong, #cohort strong, #training strong,
+.player-formula-box, .player-formula-box * ,
+#player-slopes-intro .player-slope-case:first-child strong,
+.player-diff-row.easy strong,
+#cohort .player-metric-case-text strong { color: var(--ink-brown) !important; }
+.player-formula-box { font-weight: 600 !important; }
+/* p8, p10, p11: spread content over the page */
+#player-slopes-intro > *, #player-difficulty > *, #player-conclusion > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+#player-slopes-intro .player-slope-case svg { width: 85% !important; }
+#player-slopes-intro .player-slope-comparison { gap: 1.2em !important; }
+.player-diff-rows { gap: 0.9em !important; }
+/* p13: bigger medallions */
+.player-emoji-sum { gap: 1.4em !important; margin: 1.6em 0 1.8em !important; }
+.player-emoji-sum .ingredient-icon { width: 5.2em !important; height: 5.2em !important; font-size: 1.6em !important; }
+.player-emoji-sum .ingredient-icon { font-size: 2.6em !important; width: 3.2em !important; height: 3.2em !important; }
+.player-emoji-plus { font-size: 3em !important; }
+#player-difficulty .player-diff-row.hard strong, #player-slopes-intro .player-slope-case:last-child strong { color: var(--cherry) !important; }
+#player-difficulty .player-diff-row.medium strong { color: var(--gold) !important; }
+/* (test) round 3b */
+.player-red-title, #cohort .player-red-title { font-size: 0.9em !important; }
+#player-slopes-intro .player-slope-comparison, #player-slopes-intro .player-slope-quiz,
+#player-difficulty .player-diff-rows, #player-difficulty .player-difficulty-guess { margin-top: auto !important; }
+#player-slopes-intro .player-slope-quiz, #player-difficulty .player-difficulty-guess { margin-bottom: auto !important; }
+.player-emoji-sum .ingredient-icon { font-size: 4.2em !important; width: 1.8em !important; height: 1.8em !important; }
+.player-emoji-plus { font-size: 2.6em !important; }
+/* (test) round 4 */
+/* p8: no big gaps, slopes stacked and square, slightly bigger text, quiz at the bottom */
+#player-slopes-intro .player-slope-comparison { margin-top: 0.6em !important; grid-template-columns: 1fr !important; gap: 0.6em !important; }
+#player-slopes-intro .player-slope-case { flex-direction: row !important; justify-content: flex-start; gap: 1em !important; }
+#player-slopes-intro .player-slope-case svg { width: 5.5em !important; flex: none; }
+#player-slopes-intro .player-slope-case strong { min-width: 7em; }
+#player-slopes-intro p:not(.eyebrow) { font-size: 1.08em !important; }
+#player-slopes-intro .player-slope-quiz { margin-top: 1.2em !important; margin-bottom: 0 !important; }
+/* left pages: boxes at the bottom, like the other parts */
+#player-difficulty .player-diff-rows { margin-top: 0.4em !important; }
+#player-difficulty .player-difficulty-guess { margin-top: 1.2em !important; margin-bottom: 0 !important; }
+/* figures bigger, grey captions bigger */
+#player-completion figure img, #player-efficiency figure img, #player-heatmap figure img, #player-slopes figure img, #player-conclusion figure img { width: 100% !important; max-width: 100% !important; max-height: none !important; height: auto !important; }
+#player-completion figure, #player-efficiency figure, #player-heatmap figure, #player-slopes figure, #player-conclusion figure { width: 100% !important; margin: 0.4em 0 !important; }
+#player-completion figcaption, #player-efficiency figcaption, #player-heatmap figcaption, #player-slopes figcaption, #player-conclusion figcaption { font-size: 0.95em !important; line-height: 1.4 !important; color: var(--muted) !important; }
+#player-heatmap figure img { max-height: 62vh !important; width: auto !important; margin: 0 auto; display: block; }
+/* Easy in the same colour as its line */
+#player-difficulty .player-diff-row.easy strong { color: var(--palm) !important; }
+
+/* (test) round 5: left pages = boxes follow the text; right pages = box at the bottom */
+#player-completion .page-content > .dose, #player-efficiency .page-content > .dose, #player-heatmap .page-content > .dose,
+#player-slopes .page-content > .dose, #player-conclusion .page-content > .dose { margin-top: 0.8em !important; }
+#player-completion figure, #player-efficiency figure, #player-heatmap figure, #player-slopes figure, #player-conclusion figure { flex: none !important; display: block !important; height: auto !important; }
+#player-completion figcaption, #player-efficiency figcaption, #player-heatmap figcaption, #player-slopes figcaption, #player-conclusion figcaption { margin-top: 0.4em !important; }
+#player-completion .chart-box img, #player-efficiency .chart-box img, #player-slopes .chart-box img, #player-conclusion .chart-box img { display: block; }
+/* p8: big slope sketches, quiz right below */
+#player-slopes-intro .player-slope-comparison { gap: 1em !important; margin-top: 1em !important; }
+#player-slopes-intro .player-slope-case svg { width: 9em !important; }
+#player-slopes-intro .player-slope-case strong { font-size: 1.15em; }
+#player-slopes-intro .player-slope-case:first-child strong { color: var(--palm) !important; }
+#player-difficulty .player-red-title { font-size: 0.62em !important; }

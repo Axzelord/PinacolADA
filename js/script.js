@@ -601,7 +601,7 @@
 
       document.addEventListener('click', (event) => {
         const target = event.target.closest('[data-spread]');
-        if (!target) return;
+        if (!target || !target.matches('a[href^="#"]')) return;
         event.preventDefault();
         setSpread(Number(target.dataset.spread));
         if (navCollapse.classList.contains('show') && window.bootstrap) {

@@ -3009,6 +3009,20 @@ code {
   border-radius: 12px;
   pointer-events: auto;
 }
+.game-link {
+  align-self: flex-start;
+  margin-top: 0.7em;
+  padding: 0.4em 0.9em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: #fff;
+  text-decoration: none;
+  background: var(--palm-deep);
+  border-radius: 999px;
+  pointer-events: auto;
+}
+.game-link:hover,
+.game-link:focus-visible { background: var(--cherry); }
 
 /* ---------- Back cover: after the last page, the book closes on its back ---------- */
 /* the turned leaves sit left of the spine: slide them back to the centre and tilt the other way */
